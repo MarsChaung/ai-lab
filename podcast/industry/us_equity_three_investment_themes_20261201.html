@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>巴菲特AI價值投資-太空算力、油價與醫療科技</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px
+        }
+
+        body {
+            margin: 0;
+            background: #f5f5f4;
+            color: #292524;
+            font-family: system-ui, -apple-system, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            line-height: 1.75
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        button,
+        input {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin: 0
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            font-weight: 750;
+            line-height: 1.5;
+            margin-bottom: .65rem
+        }
+
+        p+p {
+            margin-top: .65rem
+        }
+
+        .wrap {
+            max-width: 1280px;
+            margin: auto;
+            padding: 0 24px
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, .98);
+            border-bottom: 1px solid #e7e5e4;
+            box-shadow: 0 2px 8px #0c253a0a
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            min-height: 66px
+        }
+
+        .brand {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #0c4a6e;
+            white-space: nowrap
+        }
+
+        .desktop-nav {
+            display: flex;
+            gap: 3px;
+            align-items: center
+        }
+
+        .nav-link {
+            padding: 8px 11px;
+            border-radius: 6px;
+            font-size: .875rem;
+            white-space: nowrap;
+            font-weight: 650
+        }
+
+        .inactive-nav-link {
+            color: #57534e
+        }
+
+        .active-nav-link {
+            color: #075985;
+            background: #e0f2fe
+        }
+
+        .nav-link:hover {
+            background: #f0f9ff;
+            color: #075985
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 6px 12px;
+            color: #075985
+        }
+
+        .mobile-nav {
+            display: none
+        }
+
+        .hero-mesh {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            background: radial-gradient(circle at 76% 16%, rgba(14, 165, 233, .25), transparent 35%), radial-gradient(circle at 5% 85%, rgba(56, 189, 248, .19), transparent 40%), linear-gradient(130deg, #0c253a, #0f3852 53%, #075985);
+        }
+
+        .hero-mesh::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+            background-size: 36px 36px
+        }
+
+        .hero-mesh>.hero-content {
+            position: relative;
+            z-index: 1
+        }
+
+        .hero-content {
+            padding-top: 54px;
+            padding-bottom: 54px;
+            color: white
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2rem, 4.2vw, 3.2rem);
+            font-weight: 850;
+            line-height: 1.3;
+            max-width: 1020px;
+            letter-spacing: -.025em
+        }
+
+        .hero-summary {
+            margin-top: 20px;
+            max-width: 900px;
+            color: #e0f2fe;
+            font-size: 1.08rem;
+            line-height: 1.8
+        }
+
+        .hero-stats {
+            margin-top: 26px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px
+        }
+
+        .hero-stat {
+            background: #ffffff12;
+            border: 1px solid #ffffff26;
+            border-radius: 10px;
+            padding: 14px 18px
+        }
+
+        .hero-stat .value {
+            color: #fff
+        }
+
+        .hero-stat .muted {
+            color: #dbeafe
+        }
+
+        .meta {
+            font-size: .86rem;
+            color: #57534e;
+            padding: 16px 0;
+            border-bottom: 1px solid #e7e5e4
+        }
+
+        .section {
+            padding-top: 42px;
+            scroll-margin-top: 8px
+        }
+
+        .section h2 {
+            font-size: 1.875rem;
+            font-weight: 750;
+            color: #292524;
+            margin-bottom: 24px;
+            border-bottom: 2px solid #0ea5e9;
+            padding-bottom: 8px;
+            line-height: 1.35
+        }
+
+        .section-intro {
+            margin: -8px 0 20px;
+            color: #57534e
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 14px #1c19170a, 0 1px 4px #1c19170a;
+            padding: 24px;
+            margin-bottom: 24px;
+            min-width: 0
+        }
+
+        .grid2,
+        .grid3,
+        .grid4 {
+            display: grid;
+            gap: 16px;
+            align-items: stretch
+        }
+
+        .grid2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr))
+        }
+
+        .grid3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr))
+        }
+
+        .grid4 {
+            grid-template-columns: repeat(4, minmax(0, 1fr))
+        }
+
+        .grid2>.card,
+        .grid3>.card,
+        .grid4>.card {
+            margin-bottom: 0
+        }
+
+        .stack {
+            margin-bottom: 24px
+        }
+
+        .value {
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-weight: 800;
+            line-height: 1.35;
+            color: #075985;
+            font-variant-numeric: tabular-nums
+        }
+
+        .muted {
+            color: #57534e;
+            font-size: .87rem;
+            line-height: 1.6
+        }
+
+        .label {
+            font-size: .86rem;
+            font-weight: 700;
+            color: #0369a1;
+            margin-bottom: 6px
+        }
+
+        .tone-blue {
+            background: #eff6ff;
+            border-left: 4px solid #0284c7
+        }
+
+        .tone-amber {
+            background: #fffbeb;
+            border-left: 4px solid #d97706
+        }
+
+        .tone-green {
+            background: #f0fdf4;
+            border-left: 4px solid #16a34a
+        }
+
+        .tone-neutral {
+            background: #f5f5f4;
+            border-left: 4px solid #a8a29e
+        }
+
+        .tone-red {
+            background: #fef2f2;
+            border-left: 4px solid #dc2626
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 5px;
+            font-size: .78rem;
+            font-weight: 700;
+            background: #e0f2fe;
+            color: #075985;
+            margin-bottom: 10px
+        }
+
+        .tag.pending {
+            background: #fef3c7;
+            color: #92400e
+        }
+
+        .tag.reported {
+            background: #dcfce7;
+            color: #166534
+        }
+
+        .rule {
+            margin: 14px 0;
+            border: 0;
+            border-top: 1px solid #e7e5e4
+        }
+
+        .bullets {
+            margin: 0;
+            padding-left: 1.2em;
+            list-style: disc
+        }
+
+        .bullets li+li {
+            margin-top: 7px
+        }
+
+        .flowline {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0
+        }
+
+        .step {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 8px 12px;
+            border-radius: 7px;
+            font-weight: 650;
+            color: #0c4a6e
+        }
+
+        .arrow {
+            color: #64748b;
+            font-weight: 800
+        }
+
+        .chart-shell {
+            height: 280px;
+            position: relative;
+            width: 100%;
+            min-width: 0
+        }
+
+        .chart-shell canvas {
+            max-width: 100%
+        }
+
+        .chart-note {
+            margin-top: 10px;
+            font-size: .83rem;
+            color: #57534e
+        }
+
+        .table-wrap {
+            max-width: 100%;
+            overflow: auto;
+            max-height: 520px;
+            border: 1px solid #e7e5e4;
+            border-radius: 8px
+        }
+
+        .data-table {
+            border-collapse: separate;
+            border-spacing: 0;
+            width: 100%;
+            min-width: 850px;
+            font-size: .9rem;
+            line-height: 1.6
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 12px 14px;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid #e7e5e4
+        }
+
+        .data-table th {
+            position: sticky;
+            top: 0;
+            background: #e0f2fe;
+            color: #0c4a6e;
+            z-index: 1;
+            font-weight: 750
+        }
+
+        .data-table tbody tr:nth-child(even) {
+            background: #fafaf9
+        }
+
+        .data-table tbody tr:hover {
+            background: #f0f9ff
+        }
+
+        .search {
+            width: 100%;
+            max-width: 480px;
+            padding: 10px 13px;
+            border: 1px solid #a8a29e;
+            background: #fff;
+            border-radius: 8px;
+            margin: 8px 0 12px;
+            color: #292524
+        }
+
+        .search:focus {
+            outline: 2px solid #38bdf8;
+            outline-offset: 2px
+        }
+
+        .event {
+            border-left: 3px solid #0284c7;
+            padding: 5px 0 5px 16px
+        }
+
+        .event+.event {
+            margin-top: 16px
+        }
+
+        .event-date {
+            font-weight: 800;
+            color: #075985
+        }
+
+        .conclusion {
+            background: #0f3852;
+            color: #f0f9ff;
+            padding: 26px;
+            border-radius: 10px;
+            font-weight: 650;
+            font-size: 1.15rem
+        }
+
+        footer {
+            background: #292524;
+            color: #d6d3d1;
+            margin-top: 48px;
+            padding: 32px 0;
+            text-align: center
+        }
+
+        footer .fine {
+            font-size: .78rem;
+            margin-top: 4px
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0
+        }
+
+        [hidden] {
+            display: none !important
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid #0284c7;
+            outline-offset: 3px
+        }
+
+        @media(max-width:950px) {
+            .desktop-nav {
+                display: none
+            }
+
+            .mobile-toggle {
+                display: block
+            }
+
+            .mobile-nav:not([hidden]) {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 4px;
+                padding-bottom: 12px
+            }
+
+            .grid4 {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+        }
+
+        @media(max-width:640px) {
+            .wrap {
+                padding-left: 16px;
+                padding-right: 16px
+            }
+
+            .hero-content {
+                padding-top: 36px;
+                padding-bottom: 36px
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+                gap: 8px
+            }
+
+            .hero-stat {
+                padding: 10px 14px
+            }
+
+            .grid2,
+            .grid3 {
+                grid-template-columns: 1fr
+            }
+
+            .grid4 {
+                gap: 10px
+            }
+
+            .grid4>.card {
+                padding: 14px
+            }
+
+            .card {
+                padding: 18px
+            }
+
+            .section {
+                padding-top: 32px
+            }
+
+            .section h2 {
+                font-size: 1.55rem
+            }
+
+            .chart-shell {
+                height: 245px
+            }
+
+            .brand {
+                font-size: .92rem
+            }
+
+            .hero-summary {
+                font-size: 1rem
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar sticky top-0 z-50">
+        <div class="wrap nav-inner max-w-7xl mx-auto"><a class="brand" href="#hero-heading">巴菲特AI價值投資</a>
+            <nav class="desktop-nav" aria-label="章節導航"><a class="inactive-nav-link nav-link" href="#overview">核心觀點</a><a
+                    class="inactive-nav-link nav-link" href="#space">太空算力</a><a class="inactive-nav-link nav-link"
+                    href="#energy">能源與利率</a><a class="inactive-nav-link nav-link" href="#health">醫療科技</a><a
+                    class="inactive-nav-link nav-link" href="#watchlist">公司追蹤</a><a class="inactive-nav-link nav-link"
+                    href="#strategy">投資結論</a></nav><button type="button" id="menu-toggle" class="mobile-toggle"
+                aria-expanded="false" aria-controls="mobile-nav" aria-label="開啟章節選單">☰ 選單</button>
+        </div>
+        <nav class="wrap mobile-nav" id="mobile-nav" aria-label="手機章節導航" hidden><a class="inactive-nav-link nav-link"
+                href="#overview">核心觀點</a><a class="inactive-nav-link nav-link" href="#space">太空算力</a><a
+                class="inactive-nav-link nav-link" href="#energy">能源與利率</a><a class="inactive-nav-link nav-link"
+                href="#health">醫療科技</a><a class="inactive-nav-link nav-link" href="#watchlist">公司追蹤</a><a
+                class="inactive-nav-link nav-link" href="#strategy">投資結論</a></nav>
+    </header>
+    <section class="hero-mesh text-white" aria-labelledby="hero-heading">
+        <div class="hero-content wrap max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 id="hero-heading" class="text-4xl sm:text-5xl font-extrabold">AI算力走向太空，石油牽動利率，醫療科技開啟新戰場</h1>
+            <p class="hero-summary">12月美股的三條投資主線：NVIDIA 與 SpaceX
+                拓展軌道運算的長期選擇權，能源與利率重新定價成長股，嬌生以心房顫動治療技術升級開拓醫療科技商機。共同的檢驗標準，是技術與需求能否轉化為可持續的現金流與資本回報。</p>
+            <div class="hero-stats grid md:grid-cols-3">
+                <div class="hero-stat">
+                    <div class="muted">布蘭特原油｜盤前</div>
+                    <div class="value">約 $92 / 桶</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="muted">美國10年期公債殖利率｜盤前</div>
+                    <div class="value">約 5%</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="muted">嬌生電生理銷售｜2026年前九月年增</div>
+                    <div class="value">7.1%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <main class="wrap max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="meta">美股投資深度報告｜2026年12月1日（二）・資料截點：美東 09:25／台北 22:25（正常交易時段開盤前）</div>
+        <section class="section" id="overview" aria-labelledby="heading-overview">
+            <h2 id="heading-overview" class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">
+                一、核心觀點｜成長必須接受現金流檢驗</h2>
+            <p class="section-intro">11月30日科技股反彈，但12月1日盤前油價與長債殖利率回升，技術樂觀與資本成本壓力並存。</p>
+            <div class="grid grid3 stack">
+                <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 tone-blue">
+                    <h3>太空算力：新市場的選擇權</h3><span class="tag pending">合作與架構已公布</span>
+                    <p>Kyber Galaxy 仍待在軌驗證、付費需求及單位經濟性證明；不能視為已部署資料中心或大型訂單。</p>
+                </article>
+                <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 tone-amber">
+                    <h3>能源與利率：跨產業定價</h3><span class="tag ">盤前市場觀察</span>
+                    <p>航運風險可能推升能源成本與通膨預期，進而影響折現率與企業獲利；非必然升息。</p>
+                </article>
+                <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 tone-green">
+                    <h3>醫療科技：既有業務的升級</h3><span class="tag reported">公司公告已獲核准</span>
+                    <p>嬌生 VARIPULSE Pro 以臨床效率及 CARTO 整合為賣點，商業成長仍須由採用量、耗材及財報確認。</p>
+                </article>
+            </div>
+        </section>
+        <section class="section" id="space" aria-labelledby="heading-space">
+            <h2 id="heading-space" class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">
+                二、NVIDIA × SpaceX｜AI算力走向太空</h2>
+            <p class="section-intro">12月1日於華盛頓 GTC 公布共同設計的 Kyber Galaxy，以 Vera Rubin NVL72 為基礎，針對太空環境重新設計。</p>
+            <div class="grid grid4 stack">
+                <div class="card bg-white rounded-lg shadow-lg p-6 mb-6">
+                    <div class="label">Rubin GPU</div>
+                    <div class="value">72 顆</div>
+                    <div class="muted">公布的架構設計</div>
+                </div>
+                <div class="card bg-white rounded-lg shadow-lg p-6 mb-6">
+                    <div class="label">Vera CPU</div>
+                    <div class="value">36 顆</div>
+                    <div class="muted">NVLink 高速互連</div>
+                </div>
+                <div class="card bg-white rounded-lg shadow-lg p-6 mb-6">
+                    <div class="label">系統體積</div>
+                    <div class="value">約 1/3</div>
+                    <div class="muted">相對地面對應系統</div>
+                </div>
+                <div class="card bg-white rounded-lg shadow-lg p-6 mb-6">
+                    <div class="label">預計送入太空</div>
+                    <div class="value">2027 年</div>
+                    <div class="muted">報導所述規劃，尚待驗證</div>
+                </div>
+            </div>
+            <div class="grid grid2 stack">
+                <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 ">
+                    <h3>優先應用：衛星原生資料</h3>
+                    <p>地面資料中心受土地、電網、電力與散熱限制。軌道端可利用太陽能，先處理災害監測、農業、氣候與地理空間影像，再回傳有價值的結果。</p>
+                    <p>較可能的初期客戶是衛星資料企業與研究機構。承接地面 AI 推論則須解決頻寬、延遲、服務品質與成本。</p>
+                </article>
+                <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 tone-amber">
+                    <h3>真空不代表免費散熱</h3>
+                    <ul class="bullets">
+                        <li>缺乏空氣對流：必須依賴導熱、冷卻迴路及輻射散熱器。</li>
+                        <li>能源、通訊、耐輻射、故障備援、保險、維修汰換與發射皆屬成本。</li>
+                        <li>低軌須考慮日照變化、軌道維持、太空碎片；設備利用率不足可能使成本高於地面。</li>
+                    </ul>
+                </article>
+            </div>
+            <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 ">
+                <h3>單位經濟性：比較可售算力，而非 GPU 售價</h3>
+                <div class="flowline"><span class="step">全生命週期成本</span><span class="arrow"
+                        aria-hidden="true">→</span><span class="step">有效利用率與設備壽命</span><span class="arrow"
+                        aria-hidden="true">→</span><span class="step">每單位可售算力／每百萬有效 Token 成本</span></div>
+                <p>將網路傳輸、停機、融資與營運成本納入，確認能否在具競爭力的服務價格下取得正向毛利。</p>
+            </article>
+            <div class="grid grid3 stack">
+                <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 ">
+                    <h3>NVIDIA（NVDA）</h3>
+                    <p>硬體、互連與 CUDA 生態可延伸至新場景，建立參考架構與產業標準，取得潛在設備與軟體需求。</p>
+                </article>
+                <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 ">
+                    <h3>SpaceX</h3>
+                    <p>衛星工程、發射與通訊整合，可望延伸至運算服務；投入、星座維護及回收仍取決於部署與付費需求。</p>
+                </article>
+                <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 ">
+                    <h3>二階供應鏈</h3>
+                    <p>光通訊、電源管理、耐輻射零件、衛星製造與散熱或有新需求，但相關性不等於已參與專案或取得訂單。</p>
+                </article>
+            </div>
+            <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 tone-amber">
+                <h3>出口合規與太空合作須分開評估</h3><span class="tag pending">監管風險｜聽證待舉行</span>
+                <p><strong>約133億美元</strong>：媒體所取得文件記錄 Megaspeed 在2024–2025年間的 NVIDIA 相關 AI
+                    硬體合約與交易安排。這不是已履行交易、已交付中國或已認定違規的證據。</p>
+                <p>12月3日美國參議院銀行委員會出口管制公開聽證，NVIDIA 執行長將出席；尚非監管處分，亦不代表太空合作涉及爭議。</p>
+            </article>
+            <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 ">
+                <h3>四個商業化驗證里程碑</h3>
+                <div class="flowline"><span class="step">在軌部署</span><span class="arrow" aria-hidden="true">→</span><span
+                        class="step">穩定運作</span><span class="arrow" aria-hidden="true">→</span><span
+                        class="step">具約束力的付費客戶</span><span class="arrow" aria-hidden="true">→</span><span
+                        class="step">正向毛利的運算成本</span></div>
+                <p>以上皆為未來一年應追蹤的條件，而非已完成事項。資本支出分工、採購承諾、服務定價及回收安排尚未完整公布。</p>
+            </article>
+            <h3>太空運算情境分析</h3>
+            <div class="grid grid3 stack">
+                <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 tone-green">
+                    <h3>樂觀情境</h3>
+                    <p>先形成衛星資料處理收入，再擴大推論市場。</p>
+                </article>
+                <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 tone-neutral">
+                    <h3>基準情境</h3>
+                    <p>技術驗證先行，商業規模有限。</p>
+                </article>
+                <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 tone-red">
+                    <h3>悲觀情境</h3>
+                    <p>發射與維護成本、利用率或政策限制使商業化反覆延後。</p>
+                </article>
+            </div>
+            <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 tone-blue">
+                <h3>估值紀律</h3>
+                <p>短期估值仍以現有資料中心營收、毛利率、客戶資本支出與現金流為主。若部署成本不降、訂單停留於意向，或缺乏地面難以替代的價值，應降低題材估值權重。</p>
+            </article>
+        </section>
+        <section class="section" id="energy" aria-labelledby="heading-energy">
+            <h2 id="heading-energy" class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">
+                三、油價與利率｜能源風險如何改寫美股定價</h2>
+            <p class="section-intro">原報告截點為12月1日盤前；各交易時點報價略有差異。</p>
+            <div class="grid grid4 stack">
+                <div class="card bg-white rounded-lg shadow-lg p-6 mb-6">
+                    <div class="label">布蘭特原油</div>
+                    <div class="value">約 $92</div>
+                    <div class="muted">美元／桶，盤前</div>
+                </div>
+                <div class="card bg-white rounded-lg shadow-lg p-6 mb-6">
+                    <div class="label">WTI 原油</div>
+                    <div class="value">約 $84</div>
+                    <div class="muted">美元／桶，盤前</div>
+                </div>
+                <div class="card bg-white rounded-lg shadow-lg p-6 mb-6">
+                    <div class="label">10年期美債</div>
+                    <div class="value">約 5%</div>
+                    <div class="muted">殖利率，非政策利率</div>
+                </div>
+                <div class="card bg-white rounded-lg shadow-lg p-6 mb-6">
+                    <div class="label">荷莫茲海峽</div>
+                    <div class="value">約 2,000 萬桶</div>
+                    <div class="muted">2025年每日原油及石油產品通過量</div>
+                </div>
+            </div>
+            <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 tone-amber">
+                <h3>供應風險 ≠ 已確認斷供</h3>
+                <p>原始新聞提及伊朗方面對油輪事故的說法，細節未經獨立確認。報告不將其視為已證實的供應中斷或海峽全面封閉；可確認的報告觀察為風險重新定價及油價、長債殖利率盤前上升。即使未封閉，航程、保險及船舶調度成本亦可能推升風險溢價。
+                </p>
+            </article>
+            <div class="grid grid2 stack">
+                <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 ">
+                    <h3>傳導鏈一：家庭消費與企業毛利</h3>
+                    <div class="flowline"><span class="step">油價上升</span><span class="arrow"
+                            aria-hidden="true">→</span><span class="step">燃料及運輸成本</span><span class="arrow"
+                            aria-hidden="true">→</span><span class="step">家庭能源支出</span><span class="arrow"
+                            aria-hidden="true">→</span><span class="step">非必需消費承壓</span></div>
+                    <p>航空、餐飲、零售及旅遊可能同時受成本與需求壓力影響；企業可調價、削減費用或吸收成本，效果取決於定價能力。一次性跳升與持續數月衝擊的影響不同。</p>
+                </article>
+                <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 ">
+                    <h3>傳導鏈二：通膨與成長股折現</h3>
+                    <div class="flowline"><span class="step">油價上升</span><span class="arrow"
+                            aria-hidden="true">→</span><span class="step">通膨預期風險</span><span class="arrow"
+                            aria-hidden="true">→</span><span class="step">資金成本可能上升</span><span class="arrow"
+                            aria-hidden="true">→</span><span class="step">遠期現金流估值承壓</span></div>
+                    <p>聯準會仍依勞動市場、核心通膨及金融環境判斷；長債亦受期限溢價、公債供需和成長預期影響。AI 資料中心融資成本提高、利用率不足將拉長回收期。</p>
+                </article>
+            </div>
+            <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 ">
+                <h3>產業分化：高油價與高利率的非對稱影響</h3>
+                <ul class="bullets">
+                    <li><strong>綜合能源（XOM、CVX）：</strong>上游現金流可能改善，但煉油利差、成本、需求及資本配置決定整體獲利。</li>
+                    <li><strong>航空（DAL、UAL）與零售：</strong>燃料與運費承壓；票價、航線、燃料管理、採購規模和庫存效率影響轉嫁能力。</li>
+                    <li><strong>金融：</strong>資產收益可能提高，惟存款與批發融資成本、債券評價及信用風險亦上升。</li>
+                    <li><strong>科技成長股：</strong>遠期現金流較敏感，但營收、毛利率及現金流成長可能抵銷折現率上升。</li>
+                </ul>
+            </article>
+            <h3>能源與利率情境分析</h3>
+            <div class="grid grid3 stack">
+                <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 tone-green">
+                    <h3>樂觀情境</h3>
+                    <p>航運風險緩解、油價回落、通膨降溫，支持長期利率及成長股估值。</p>
+                </article>
+                <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 tone-neutral">
+                    <h3>基準情境</h3>
+                    <p>供應風險與可能的全球供給盈餘拉鋸，殖利率等待就業與政策訊號。</p>
+                </article>
+                <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 tone-red">
+                    <h3>悲觀情境</h3>
+                    <p>航運持續受阻、通膨預期攀升，消費與企業利潤受壓；提高對高負債、現金流不穩企業的要求。</p>
+                </article>
+            </div>
+            <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 tone-blue">
+                <h3>辨別供給衝擊與需求驅動的景氣上升</h3>
+                <p>油價與殖利率同升、信用利差擴大且航空與非必需消費轉弱，較接近供給衝擊警訊。若獲利預估改善、信用利差穩定且需求強，則不宜機械式減持所有股票。</p>
+                <p>短期追蹤布蘭特、WTI、10年期殖利率、通膨預期及信用利差；中期觀察毛利率、定價能力與自由現金流。若油價回落、運輸恢復，重新評估能源股風險溢價。</p>
+            </article>
+        </section>
+        <section class="section" id="health" aria-labelledby="heading-health">
+            <h2 id="heading-health" class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">
+                四、嬌生｜醫療科技的商業化成長引擎</h2>
+            <p class="section-intro">11月30日嬌生（JNJ）宣布 VARIPULSE Pro 已獲 FDA 核准用於心房顫動治療；原報告未取得可獨立查閱的 FDA
+                核准原始文件，核准內容以公司公告為準。</p>
+            <div class="grid grid2 stack">
+                <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 ">
+                    <h3>PFA 脈衝電場消融</h3>
+                    <p>心房顫動會增加部分患者中風及心血管併發症風險。導管消融處理異常電訊號組織；PFA 以電場使細胞膜不可逆變化，有別於熱能或冷凍消融。</p>
+                </article>
+                <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 tone-blue">
+                    <h3>特定消融操作速度 5 倍</h3><span class="tag ">公司技術比較</span>
+                    <p>VARIPULSE Pro 新脈衝序列搭配 CARTO 電生理定位平台。五倍指特定消融操作速度，不代表整場手術快五倍，也不代表長期療效、安全性同步提升。</p>
+                </article>
+            </div>
+            <h3>VARIPURE 早期實務研究｜公司公布</h3>
+            <div class="grid grid4 stack">
+                <div class="card bg-white rounded-lg shadow-lg p-6 mb-6">
+                    <div class="label">歐洲研究中心</div>
+                    <div class="value">19 家</div>
+                    <div class="muted">研究範圍</div>
+                </div>
+                <div class="card bg-white rounded-lg shadow-lg p-6 mb-6">
+                    <div class="label">患者</div>
+                    <div class="value">225 人</div>
+                    <div class="muted">早期實務研究樣本</div>
+                </div>
+                <div class="card bg-white rounded-lg shadow-lg p-6 mb-6">
+                    <div class="label">平均消融時間</div>
+                    <div class="value">17.9 分鐘</div>
+                    <div class="muted">非完整手術時間</div>
+                </div>
+                <div class="card bg-white rounded-lg shadow-lg p-6 mb-6">
+                    <div class="label">急性程序成功率</div>
+                    <div class="value">100%</div>
+                    <div class="muted">非長期無復發率</div>
+                </div>
+            </div>
+            <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 tone-amber">
+                <h3>主要不良事件率約 0.4%</h3>
+                <p>早期程序表現不等於長期療效或安全性證明；樣本規模、觀察期間限制罕見不良事件推論，亦非與所有競品完成隨機對照比較。</p>
+            </article>
+            <div class="grid grid2 stack">
+                <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 ">
+                    <h3>醫院導入的真正條件</h3>
+                    <p>在安全與療效維持的前提下，減少操作與器材切換或可提高導管室效率。但術前準備、麻醉、定位、檢查與術後照護仍占時間，消融時間縮短不保證手術量等比例增加。</p>
+                    <p>保險給付、價格、訓練及院內採購均影響導入。</p>
+                </article>
+                <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 ">
+                    <h3>平台 × 耗材的持續收入模式</h3>
+                    <div class="flowline"><span class="step">CARTO 既有定位平台</span><span class="arrow"
+                            aria-hidden="true">→</span><span class="step">醫師熟悉工作流程</span><span class="arrow"
+                            aria-hidden="true">→</span><span class="step">導管與耗材採用</span><span class="arrow"
+                            aria-hidden="true">→</span><span class="step">潛在持續收入</span></div>
+                    <p>整合可提高生態系採用意願；仍需由實際導入、使用量、定價及毛利驗證。</p>
+                </article>
+            </div>
+            <h3>已存在的財務基礎｜新品核准之前</h3>
+            <div class="grid grid3 stack">
+                <div class="card bg-white rounded-lg shadow-lg p-6 mb-6">
+                    <div class="label">2026 Q3 嬌生整體營收</div>
+                    <div class="value">254 億美元</div>
+                    <div class="muted">約值；年增 5.9%</div>
+                </div>
+                <div class="card bg-white rounded-lg shadow-lg p-6 mb-6">
+                    <div class="label">2026 Q3 醫療科技營收</div>
+                    <div class="value">86 億美元</div>
+                    <div class="muted">約值；年增 2.5%</div>
+                </div>
+                <div class="card bg-white rounded-lg shadow-lg p-6 mb-6">
+                    <div class="label">2026 前九月電生理銷售</div>
+                    <div class="value">45.09 億美元</div>
+                    <div class="muted">約值；年增 7.1%</div>
+                </div>
+            </div>
+            <div class="grid grid2 stack">
+                <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 ">
+                    <h3>電生理銷售額｜前九個月同比</h3>
+                    <div class="chart-shell"><canvas id="epChart" role="img"
+                            aria-label="2025年前九月42.09億美元，2026年前九月45.09億美元"></canvas>
+                        <p id="epFallback" hidden>2025年前九月：42.09 億美元；2026年前九月：45.09 億美元。</p>
+                    </div>
+                    <p class="chart-note">單位：億美元。2025：42.09；2026：45.09；年增 7.1%。期間相同，不是新品帶來的增量收入。</p>
+                </article>
+                <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 ">
+                    <h3>2026 年第三季營收年增率</h3>
+                    <div class="chart-shell"><canvas id="growthChart" role="img"
+                            aria-label="整體營收年增5.9%，醫療科技部門年增2.5%"></canvas>
+                        <p id="growthFallback" hidden>整體：5.9%；醫療科技：2.5%。</p>
+                    </div>
+                    <p class="chart-note">單位：%。整體 5.9%；醫療科技部門 2.5%。均為 2026 Q3 年增率；前九月電生理不混入比較。</p>
+                </article>
+            </div>
+            <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 ">
+                <h3>競爭與商業化風險</h3>
+                <ul class="bullets">
+                    <li>Boston Scientific（BSX）、Medtronic（MDT）、Abbott（ABT）同樣布局電生理及 PFA，市場擴張不保證個別市占或利潤上升。</li>
+                    <li>競爭取決於長期療效、安全、醫師習慣、整合、定價、全球銷售與技術支援；臨床表現趨同時可能轉為價格競爭。</li>
+                    <li>監管、安全事件、給付、院方採購延遲與訴訟皆可能拉長回收。嬌生整體估值另受藥品專利競爭及其他產品影響。</li>
+                </ul>
+            </article>
+            <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 tone-green">
+                <h3>投資策略：用臨床與財報共同驗證</h3>
+                <p>人口老化、治療需求及技術升級提供 AI
+                    之外的成長來源，但醫療股非必然避險。追蹤電生理收入增速、導管使用量、導入院所數、醫療科技利潤率及長期臨床研究。若使用量成長且不犧牲毛利，才是較強的商業化證據；若價格、安全或療效限制採用，修正成長預期。
+                </p>
+            </article>
+        </section>
+        <section class="section" id="watchlist" aria-labelledby="heading-watchlist">
+            <h2 id="heading-watchlist" class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">
+                五、公司與產業追蹤清單</h2>
+            <p class="section-intro">依原報告提及的公司及投資觀察整理；輸入公司名稱、代號、主題或風險即可搜尋。</p>
+            <div class="card bg-white rounded-lg shadow-lg p-6 mb-6"><label for="search"
+                    class="label">搜尋追蹤公司</label><br><input id="search" class="search" type="search"
+                    placeholder="例如 NVDA、能源、臨床" autocomplete="off">
+                <p class="muted" id="result-count" aria-live="polite">共 10 筆</p>
+                <div class="table-wrap" tabindex="0" aria-label="可水平捲動的公司追蹤表">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">公司</th>
+                                <th scope="col">代號</th>
+                                <th scope="col">主題</th>
+                                <th scope="col">報告觀察</th>
+                                <th scope="col">追蹤指標</th>
+                            </tr>
+                        </thead>
+                        <tbody id="company-rows">
+                            <tr>
+                                <td>NVIDIA</td>
+                                <td>NVDA</td>
+                                <td>太空算力</td>
+                                <td>架構與合作已發布，部署未驗證</td>
+                                <td>資料中心營收、毛利率、客戶資本支出、出口合規、付費訂單</td>
+                            </tr>
+                            <tr>
+                                <td>SpaceX</td>
+                                <td>—</td>
+                                <td>太空算力</td>
+                                <td>衛星工程及部署合作；回收未確定</td>
+                                <td>在軌驗證、部署成本、付費需求、服務定價</td>
+                            </tr>
+                            <tr>
+                                <td>Exxon Mobil</td>
+                                <td>XOM</td>
+                                <td>能源</td>
+                                <td>高油價可能改善上游收入及現金流</td>
+                                <td>產量、煉油利差、資本支出、資產負債表及股東回報</td>
+                            </tr>
+                            <tr>
+                                <td>Chevron</td>
+                                <td>CVX</td>
+                                <td>能源</td>
+                                <td>高油價可能改善上游收入及現金流</td>
+                                <td>產量、煉油利差、資本支出、資產負債表及股東回報</td>
+                            </tr>
+                            <tr>
+                                <td>Delta Air Lines</td>
+                                <td>DAL</td>
+                                <td>航空</td>
+                                <td>燃料成本及需求風險</td>
+                                <td>票價、航線、燃料管理、旅遊需求</td>
+                            </tr>
+                            <tr>
+                                <td>United Airlines</td>
+                                <td>UAL</td>
+                                <td>航空</td>
+                                <td>燃料成本及需求風險</td>
+                                <td>票價、航線、燃料管理、旅遊需求</td>
+                            </tr>
+                            <tr>
+                                <td>Johnson &amp; Johnson 嬌生</td>
+                                <td>JNJ</td>
+                                <td>醫療科技</td>
+                                <td>公司公告新品獲准；商業成長待驗證</td>
+                                <td>電生理銷售、導管用量、導入院所、利潤率、長期臨床</td>
+                            </tr>
+                            <tr>
+                                <td>Boston Scientific</td>
+                                <td>BSX</td>
+                                <td>醫療科技</td>
+                                <td>電生理與 PFA 競爭布局</td>
+                                <td>療效、安全、定價、整合、銷售支援</td>
+                            </tr>
+                            <tr>
+                                <td>Medtronic</td>
+                                <td>MDT</td>
+                                <td>醫療科技</td>
+                                <td>電生理與 PFA 競爭布局</td>
+                                <td>療效、安全、定價、整合、銷售支援</td>
+                            </tr>
+                            <tr>
+                                <td>Abbott</td>
+                                <td>ABT</td>
+                                <td>醫療科技</td>
+                                <td>電生理與 PFA 競爭布局</td>
+                                <td>療效、安全、定價、整合、銷售支援</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="strategy" aria-labelledby="heading-strategy">
+            <h2 id="heading-strategy" class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">
+                六、投資結論｜從故事走向資本回報</h2>
+            <div class="grid grid3 stack">
+                <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 ">
+                    <h3>新市場選擇權</h3>
+                    <p>太空運算以部署、利用率、單位經濟性及付費需求驗證；未落實收入不納入基本情境。</p>
+                </article>
+                <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 ">
+                    <h3>總體定價變數</h3>
+                    <p>高油價與長債利率持續時，提高現金流、負債與資本回收要求；若通膨與資金成本下降，重新評估已驗證的成長企業。</p>
+                </article>
+                <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 ">
+                    <h3>既有業務技術升級</h3>
+                    <p>醫療科技以臨床採用、耗材、利潤率及財報驗證增量獲利；不能將核准直接當作市占或獲利保證。</p>
+                </article>
+            </div>
+            <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 ">
+                <h3>12月重要事件｜以原報告盤前截點為準</h3>
+                <div class="event">
+                    <div class="event-date">12/01 <span class="muted">｜數據待公布</span></div>
+                    <p><strong>JOLTS 職缺報告</strong>：觀察勞動需求與利率預期。</p>
+                </div>
+                <div class="event">
+                    <div class="event-date">12/03 <span class="muted">｜聽證待舉行</span></div>
+                    <p><strong>NVIDIA 出口管制公開聽證</strong>：觀察政策與最終使用者合規風險，不預設結果。</p>
+                </div>
+                <div class="event">
+                    <div class="event-date">12/04 <span class="muted">｜數據待公布</span></div>
+                    <p><strong>非農就業報告</strong>：觀察就業與政策路徑。</p>
+                </div>
+                <div class="event">
+                    <div class="event-date">12/08–12/09 <span class="muted">｜決策待公布</span></div>
+                    <p><strong>聯準會會議</strong>：關注政策決定及利率訊號。</p>
+                </div>
+                <p class="chart-note">本文不預設盤中行情、聽證結果或經濟數據。</p>
+            </article>
+            <article class="card bg-white rounded-lg shadow-lg p-6 mb-6 ">
+                <h3>中長期配置原則</h3>
+                <ul class="bullets">
+                    <li>可持續產生自由現金流的商業模式。</li>
+                    <li>以合理資金成本投入資本，取得足以補償風險的回報。</li>
+                    <li>評估價格是否已反映過度樂觀的預期：高成長不必然等於高股票報酬，防禦性也不代表估值合理。</li>
+                </ul>
+            </article>
+            <div class="conclusion">12月真正值得追蹤的，不是哪個產業擁有最具想像力的故事，而是哪家公司有能力把技術、需求與資本，轉化為可驗證且可持續的現金流。</div>
+        </section>
+    </main>
+    <footer class="bg-stone-800 text-stone-300 mt-12 py-8">
+        <div class="wrap max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 巴菲特AI價值投資-太空算力、油價與醫療科技。僅供參考，不構成投資建議。</p>
+            <p class="fine text-xs mt-1">資料來源：基於網路中太空AI運算、能源利率與醫療科技相關公開資料 (2026年12月1日)。</p>
+        </div>
+    </footer>
+    <script>
+        const productData = [["NVIDIA", "NVDA", "太空算力", "架構與合作已發布，部署未驗證", "資料中心營收、毛利率、客戶資本支出、出口合規、付費訂單"], ["SpaceX", "—", "太空算力", "衛星工程及部署合作；回收未確定", "在軌驗證、部署成本、付費需求、服務定價"], ["Exxon Mobil", "XOM", "能源", "高油價可能改善上游收入及現金流", "產量、煉油利差、資本支出、資產負債表及股東回報"], ["Chevron", "CVX", "能源", "高油價可能改善上游收入及現金流", "產量、煉油利差、資本支出、資產負債表及股東回報"], ["Delta Air Lines", "DAL", "航空", "燃料成本及需求風險", "票價、航線、燃料管理、旅遊需求"], ["United Airlines", "UAL", "航空", "燃料成本及需求風險", "票價、航線、燃料管理、旅遊需求"], ["Johnson & Johnson 嬌生", "JNJ", "醫療科技", "公司公告新品獲准；商業成長待驗證", "電生理銷售、導管用量、導入院所、利潤率、長期臨床"], ["Boston Scientific", "BSX", "醫療科技", "電生理與 PFA 競爭布局", "療效、安全、定價、整合、銷售支援"], ["Medtronic", "MDT", "醫療科技", "電生理與 PFA 競爭布局", "療效、安全、定價、整合、銷售支援"], ["Abbott", "ABT", "醫療科技", "電生理與 PFA 競爭布局", "療效、安全、定價、整合、銷售支援"]];
+        const toggle = document.getElementById('menu-toggle'), mobile = document.getElementById('mobile-nav');
+        function setMenu(open) { mobile.hidden = !open; toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? '關閉章節選單' : '開啟章節選單'); }
+        toggle.addEventListener('click', () => setMenu(mobile.hidden)); mobile.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false))); document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false) }); matchMedia('(min-width:951px)').addEventListener('change', e => { if (e.matches) setMenu(false) });
+        const sections = [...document.querySelectorAll('main section[id]')], links = [...document.querySelectorAll('.nav-link')];
+        function setActive(id) { links.forEach(a => { const active = a.hash === '#' + id; a.classList.toggle('active-nav-link', active); a.classList.toggle('inactive-nav-link', !active); if (active) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current') }); }
+        function updateNav() { let current = sections[0].id; const offset = document.querySelector('.topbar').offsetHeight + 100; for (const section of sections) { if (section.getBoundingClientRect().top <= offset) current = section.id; } if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) current = sections.at(-1).id; setActive(current); }
+        const observer = new IntersectionObserver(updateNav, { rootMargin: '-80px 0px -55% 0px', threshold: [0, 0.1, 0.5] }); sections.forEach(s => observer.observe(s)); let ticking = false; window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(() => { updateNav(); ticking = false }); ticking = true } }, { passive: true }); updateNav();
+        const search = document.getElementById('search'), body = document.getElementById('company-rows'), count = document.getElementById('result-count');
+        function renderRows() { const terms = search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean); const filtered = productData.filter(r => terms.every(t => r.join(' ').toLocaleLowerCase().includes(t))); body.replaceChildren(); filtered.forEach(row => { const tr = document.createElement('tr'); row.forEach(value => { const td = document.createElement('td'); td.textContent = value; tr.append(td) }); body.append(tr) }); if (!filtered.length) { const tr = document.createElement('tr'), td = document.createElement('td'); td.colSpan = 5; td.textContent = '沒有符合的公司或主題。'; tr.append(td); body.append(tr) } count.textContent = `顯示 ${filtered.length} / ${productData.length} 筆`; }
+        search.addEventListener('input', renderRows); renderRows();
+        function makeChart(id, fallback, labels, values, unit, colors) { const canvas = document.getElementById(id); try { if (typeof Chart === 'undefined') throw new Error('Chart.js unavailable'); new Chart(canvas, { type: 'bar', data: { labels, datasets: [{ data: values, backgroundColor: colors, borderRadius: 5, maxBarThickness: 76 }] }, options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => `${c.raw} ${unit}` } } }, scales: { y: { beginAtZero: true, title: { display: true, text: unit }, ticks: { color: '#57534e' }, grid: { color: '#e7e5e4' } }, x: { ticks: { color: '#44403c' }, grid: { display: false } } } } }); } catch (e) { canvas.hidden = true; document.getElementById(fallback).hidden = false; } }
+        makeChart('epChart', 'epFallback', ['2025 前九月', '2026 前九月'], [42.09, 45.09], '億美元', ['#94a3b8', '#0284c7']); makeChart('growthChart', 'growthFallback', ['整體營收', '醫療科技'], [5.9, 2.5], '%', ['#0284c7', '#0d9488']);
+    </script>
+</body>
+
+</html>
