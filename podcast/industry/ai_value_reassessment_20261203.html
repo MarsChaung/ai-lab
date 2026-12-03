@@ -1,0 +1,1266 @@
+<!doctype html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>巴菲特AI價值投資-AI浪潮下的三場價值重估</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 92px
+        }
+
+        body {
+            margin: 0;
+            background: #f5f7fa;
+            color: #243447;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            line-height: 1.7;
+            overflow-wrap: anywhere
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        button,
+        input,
+        select {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin: 0
+        }
+
+        h1 {
+            font-weight: 800;
+            font-size: clamp(2rem, 4.4vw, 3.35rem);
+            line-height: 1.22;
+            letter-spacing: -.04em
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            font-weight: 750;
+            color: #17354d;
+            margin-bottom: 12px;
+            line-height: 1.45
+        }
+
+        .wrap,
+        .max-w-7xl {
+            max-width: 1280px;
+            margin: auto;
+            padding-left: 24px;
+            padding-right: 24px
+        }
+
+        .sticky {
+            position: sticky
+        }
+
+        .top-0 {
+            top: 0
+        }
+
+        .z-50 {
+            z-index: 50
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, .98);
+            border-bottom: 1px solid #dbe4ee;
+            box-shadow: 0 2px 10px #0f172a08
+        }
+
+        .nav-inner {
+            min-height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px
+        }
+
+        .brand {
+            font-weight: 800;
+            color: #0c3854;
+            font-size: 1rem;
+            white-space: nowrap
+        }
+
+        .desktop-nav {
+            display: flex;
+            gap: 5px;
+            align-items: center
+        }
+
+        .nav-link {
+            font-size: .88rem;
+            white-space: nowrap;
+            padding: 8px 10px;
+            border-radius: 6px;
+            display: block
+        }
+
+        .inactive-nav-link {
+            color: #526476
+        }
+
+        .active-nav-link,
+        .nav-link:hover {
+            color: #075985;
+            background: #e0f2fe;
+            font-weight: 700
+        }
+
+        .menu-toggle {
+            display: none;
+            border: 1px solid #cbd5e1;
+            background: white;
+            border-radius: 8px;
+            padding: 5px 12px;
+            color: #075985
+        }
+
+        .mobile-nav {
+            display: none
+        }
+
+        .mobile-nav[hidden] {
+            display: none !important
+        }
+
+        .hero-mesh {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            background: radial-gradient(circle at 76% 16%, rgba(14, 165, 233, .25), transparent 35%), radial-gradient(circle at 5% 85%, rgba(56, 189, 248, .19), transparent 40%), linear-gradient(130deg, #0c253a, #0f3852 53%, #075985);
+        }
+
+        .hero-mesh::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+            background-size: 36px 36px
+        }
+
+        .hero-mesh>.hero-content {
+            position: relative;
+            z-index: 1
+        }
+
+        .hero-content {
+            padding-top: 56px;
+            padding-bottom: 58px;
+            color: #fff
+        }
+
+        .hero-content p {
+            margin-top: 18px;
+            max-width: 850px;
+            color: #e0f2fe;
+            font-size: 1.1rem;
+            line-height: 1.85
+        }
+
+        .hero-sub {
+            display: block;
+            font-size: clamp(1.15rem, 2.4vw, 1.8rem);
+            margin-top: 12px;
+            letter-spacing: 0;
+            color: #d6efff;
+            font-weight: 600
+        }
+
+        main {
+            padding-top: 34px;
+            padding-bottom: 14px
+        }
+
+        .report-section {
+            margin-bottom: 46px;
+            scroll-margin-top: 12px
+        }
+
+        .report-section>p {
+            margin-bottom: 20px;
+            color: #536578
+        }
+
+        .report-section h2 {
+            font-size: clamp(1.45rem, 3vw, 1.875rem);
+            font-weight: 700;
+            color: #292524;
+            margin-bottom: 24px;
+            border-bottom: 2px solid #0ea5e9;
+            padding-bottom: 8px;
+            line-height: 1.4
+        }
+
+        .panel {
+            min-width: 0;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            box-shadow: 0 5px 18px #0f172a0a;
+            padding: 24px;
+            margin-bottom: 22px
+        }
+
+        .panel p+p {
+            margin-top: 12px
+        }
+
+        .panel>p:last-child {
+            margin-bottom: 0
+        }
+
+        .cards {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            margin-bottom: 20px
+        }
+
+        .cards:not(.lg\:grid-cols-3) {
+            grid-template-columns: repeat(2, minmax(0, 1fr))
+        }
+
+        .cards>.panel {
+            margin: 0
+        }
+
+        .panel .cards>.panel {
+            background: #f7fafc;
+            box-shadow: none;
+            padding: 16px
+        }
+
+        .eyebrow {
+            display: block;
+            font-size: .8rem;
+            letter-spacing: .06em;
+            color: #0369a1;
+            font-weight: 700;
+            margin-bottom: 9px
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+            gap: 14px;
+            margin-bottom: 22px
+        }
+
+        .metric {
+            background: #fff;
+            border: 1px solid #dbe7ef;
+            border-top: 3px solid #0284c7;
+            border-radius: 10px;
+            padding: 18px;
+            min-width: 0
+        }
+
+        .metric-label {
+            font-size: .88rem;
+            color: #506579;
+            font-weight: 650
+        }
+
+        .metric-value {
+            font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+            font-weight: 800;
+            color: #0c4a6e;
+            line-height: 1.3;
+            margin: 8px 0;
+            font-variant-numeric: tabular-nums
+        }
+
+        .metric p,
+        .small {
+            font-size: .85rem;
+            color: #526476
+        }
+
+        .negative {
+            border-top-color: #b45309
+        }
+
+        .negative .metric-value {
+            color: #9a3412
+        }
+
+        .positive {
+            border-top-color: #047857
+        }
+
+        .positive .metric-value {
+            color: #047857
+        }
+
+        .insight {
+            background: #eaf5fc;
+            border-left: 4px solid #0284c7;
+            border-radius: 6px;
+            padding: 15px 18px;
+            margin-top: 17px;
+            color: #173b55
+        }
+
+        .insight strong {
+            display: block;
+            margin-bottom: 4px
+        }
+
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 18px 0
+        }
+
+        .steps span {
+            background: #edf6fc;
+            color: #075985;
+            border: 1px solid #c7e2f2;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: .88rem;
+            font-weight: 650
+        }
+
+        .table-shell {
+            overflow-x: auto;
+            max-width: 100%;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin: 12px 0
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            text-align: left;
+            font-size: .9rem
+        }
+
+        th,
+        td {
+            padding: 11px 14px;
+            vertical-align: top;
+            border-bottom: 1px solid #e2e8f0
+        }
+
+        th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background: #e8f2fa;
+            color: #153c58;
+            font-weight: 700
+        }
+
+        td {
+            color: #334155
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f8fafc
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none
+        }
+
+        .watch-table {
+            max-height: 560px
+        }
+
+        .watch-table table {
+            min-width: 980px
+        }
+
+        .watch-table td:first-child {
+            font-weight: 750;
+            color: #075985;
+            white-space: nowrap
+        }
+
+        .chart-shell {
+            height: 260px;
+            position: relative;
+            min-width: 0;
+            margin: 8px 0 12px
+        }
+
+        .chart-shell canvas {
+            width: 100% !important;
+            height: 100% !important
+        }
+
+        .chart-fallback {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-content: center;
+            color: #526476;
+            background: #f8fafc;
+            text-align: center;
+            padding: 15px
+        }
+
+        .chart-fallback[hidden] {
+            display: none
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 12px;
+            align-items: end;
+            flex-wrap: wrap;
+            margin: 20px 0 10px
+        }
+
+        .filter-row>div:first-child {
+            flex: 1 1 230px
+        }
+
+        .filter-row label {
+            display: block;
+            font-size: .85rem;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 5px
+        }
+
+        .filter-row input,
+        .filter-row select {
+            width: 100%;
+            border: 1px solid #b7c9d9;
+            background: white;
+            border-radius: 7px;
+            padding: 9px 12px;
+            color: #243447
+        }
+
+        .filter-row button {
+            background: #e8f2fa;
+            color: #075985;
+            border: 1px solid #c7deee;
+            border-radius: 7px;
+            padding: 9px 14px;
+            font-weight: 650
+        }
+
+        .closing {
+            background: #143b55;
+            color: #f0f9ff;
+            border-radius: 12px;
+            padding: 26px;
+            font-size: 1.2rem;
+            font-weight: 650;
+            line-height: 1.8
+        }
+
+        footer {
+            background: #292524;
+            color: #d6d3d1;
+            text-align: center;
+            margin-top: 48px;
+            padding: 32px 0
+        }
+
+        footer p {
+            font-size: .88rem
+        }
+
+        footer p+p {
+            font-size: .75rem;
+            margin-top: 4px
+        }
+
+        :focus-visible {
+            outline: 2px solid #0284c7;
+            outline-offset: 3px
+        }
+
+        @media(max-width:1000px) {
+            .desktop-nav {
+                display: none
+            }
+
+            .menu-toggle {
+                display: block
+            }
+
+            .mobile-nav:not([hidden]) {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                padding: 6px 24px 14px;
+                gap: 4px
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+        }
+
+        @media(max-width:640px) {
+
+            .wrap,
+            .max-w-7xl {
+                padding-left: 16px;
+                padding-right: 16px
+            }
+
+            .hero-content {
+                padding-top: 36px;
+                padding-bottom: 38px
+            }
+
+            .hero-content p {
+                font-size: 1rem
+            }
+
+            .cards,
+            .cards:not(.lg\:grid-cols-3) {
+                grid-template-columns: minmax(0, 1fr)
+            }
+
+            .panel {
+                padding: 17px
+            }
+
+            .chart-shell {
+                height: 240px
+            }
+
+            .metric-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px
+            }
+
+            .metric {
+                padding: 13px
+            }
+
+            .metric-value {
+                font-size: 1.4rem
+            }
+
+            .report-section {
+                margin-bottom: 36px
+            }
+
+            main {
+                padding-top: 24px
+            }
+
+            th,
+            td {
+                padding: 9px 10px
+            }
+
+            .table-shell table {
+                min-width: 420px
+            }
+
+            .watch-table table {
+                min-width: 980px
+            }
+
+            .filter-row>div {
+                flex: 1 1 100%
+            }
+
+            .closing {
+                padding: 18px;
+                font-size: 1.05rem
+            }
+        }
+
+        @media(max-width:360px) {
+            .metric-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="sticky top-0 z-50 navbar">
+        <div class="wrap nav-inner"><a class="brand" href="#overview">巴菲特AI價值投資</a>
+            <nav class="desktop-nav" aria-label="章節導覽"><a href="#overview" class="nav-link inactive-nav-link">總覽</a><a
+                    href="#security" class="nav-link inactive-nav-link">加密安全</a><a href="#software"
+                    class="nav-link inactive-nav-link">AI 軟體</a><a href="#satellite"
+                    class="nav-link inactive-nav-link">低軌衛星</a><a href="#watchlist"
+                    class="nav-link inactive-nav-link">公司追蹤</a><a href="#conclusion"
+                    class="nav-link inactive-nav-link">投資結論</a></nav><button class="menu-toggle" id="menuButton"
+                aria-expanded="false" aria-controls="mobileNav" aria-label="開啟章節選單"><span
+                    aria-hidden="true">☰</span></button>
+        </div>
+        <nav id="mobileNav" class="mobile-nav" aria-label="手機章節導覽" hidden><a href="#overview"
+                class="nav-link inactive-nav-link">總覽</a><a href="#security"
+                class="nav-link inactive-nav-link">加密安全</a><a href="#software" class="nav-link inactive-nav-link">AI
+                軟體</a><a href="#satellite" class="nav-link inactive-nav-link">低軌衛星</a><a href="#watchlist"
+                class="nav-link inactive-nav-link">公司追蹤</a><a href="#conclusion"
+                class="nav-link inactive-nav-link">投資結論</a></nav>
+    </header>
+    <section class="hero-mesh text-white" aria-labelledby="hero-heading">
+        <div class="hero-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+            <h1 id="hero-heading">AI浪潮下的三場價值重估<span class="hero-sub">加密安全、軟體變現與低軌衛星競爭</span></h1>
+            <p>八大科技企業呼籲加速後量子加密遷移，Salesforce 與 Snowflake 財報後盤前行情分化，Amazon
+                宣布擴大低軌衛星投資。三項事件共同指向同一個問題：企業能否將技術與需求轉化為可持續收入、競爭壁壘及自由現金流？</p>
+        </div>
+    </section>
+    <main class="wrap">
+        <section id="overview" class="report-section" aria-labelledby="overview-title">
+            <h2 id="overview-title" class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">
+                今日三大價值重估</h2>
+            <p>美股深度投資日報｜2026 年 12 月 3 日（星期四）｜資訊截點：美東 09:21／台灣 22:21，美股開盤前。</p>
+            <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3 cards">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel"><span class="eyebrow">01 · 支出時程</span>
+                    <h3>加密安全｜信任基礎設施</h3>
+                    <p>八家科技企業聯合呼籲加快後量子密碼學（PQC）遷移。安全預算可能提前，但尚未證實全球加密失守或新增市場規模。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel"><span class="eyebrow">02 · 收入轉化</span>
+                    <h3>企業 AI｜變現與現金流</h3>
+                    <p>Salesforce 與 Snowflake 同為營收成長，盤前股價卻分化。市場開始檢驗 AI 是否帶來有機成長、付費需求與股東回報。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel"><span class="eyebrow">03 · 基礎建設</span>
+                    <h3>低軌衛星｜資本效率</h3>
+                    <p>Amazon Leo 擴大製造與研發投資，Starlink 仍具規模與垂直整合優勢。最終需以付費需求、單位經濟與回收資本驗證。</p>
+                </article>
+            </div>
+            <div class="insight"><strong>共同投資命題</strong>
+                <p>技術突破只是起點，能將技術轉化為競爭壁壘、可持續獲利與自由現金流，才可能創造長期股東價值。</p>
+            </div>
+        </section>
+        <section id="security" class="report-section" aria-labelledby="security-title">
+            <h2 id="security-title" class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">
+                01｜加密安全：後量子遷移加速</h2>
+            <div class="metric-grid">
+                <div class="metric ">
+                    <div class="metric-label">12/2 聯合聲明</div>
+                    <div class="metric-value">8 家</div>
+                    <p>科技企業呼籲加快 PQC 遷移</p>
+                </div>
+                <div class="metric ">
+                    <div class="metric-label">NIST 首批標準</div>
+                    <div class="metric-value">3 項</div>
+                    <p>2024 年發布</p>
+                </div>
+                <div class="metric ">
+                    <div class="metric-label">新增資安市場</div>
+                    <div class="metric-value">尚未量化</div>
+                    <p>支出提前不等於追加預算</p>
+                </div>
+            </div>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                <h3>聯合聲明與政府指引</h3>
+                <p>Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle 於 12 月 2 日共同支持美國政府指引。NSA
+                    同日要求國家安全系統擁有者、營運者及供應商立即加快遷移。</p>
+                <p>部分先進 AI 公司的研究發現涉及現行密碼系統安全性，具體系統、攻擊資源與可行程度尚未完整公開。美國政府跨機關評估並不認為近期 AI 技術進展已構成立即且廣泛的加密威脅。Anthropic
+                    已公開的理論研究也不能直接等同政府未完整揭露的發現。</p>
+                <div class="insight"><strong>事實邊界</strong>
+                    <p>不是全球密碼已遭 AI 破解，也不是量子電腦已能大規模破解既有加密。</p>
+                </div>
+            </article>
+            <div class="grid gap-5 md:grid-cols-2  cards">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                    <h3>AI 與量子：不同風險機制</h3>
+                    <p>RSA 與橢圓曲線密碼學依賴難以求解的數學問題。足夠規模且具錯誤修正的量子電腦理論上可能削弱部分公開金鑰演算法；AI 則可能協助數學探索、發現實作漏洞或提升攻擊研究效率。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                    <h3>PQC 可用現有設備部署</h3>
+                    <p>後量子加密不必等量子電腦上市。NIST 首批標準包含金鑰建立與數位簽章兩類。</p>
+                    <div class="table-shell" tabindex="0">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">標準</th>
+                                    <th scope="col">用途</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>ML-KEM</td>
+                                    <td>金鑰建立</td>
+                                </tr>
+                                <tr>
+                                    <td>ML-DSA</td>
+                                    <td>數位簽章</td>
+                                </tr>
+                                <tr>
+                                    <td>SLH-DSA</td>
+                                    <td>數位簽章</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                <h3>資安支出：從防禦攻擊到更新信任鏈</h3>
+                <p>金融交易、網站身分認證、政府通訊、軟體更新與雲端服務均依賴密碼學。銀行、券商及支付機構必須確認舊系統、交易對手相容性、法遵與交易連續性；長期敏感資料亦面臨「先蒐集、日後解密」風險。</p>
+                <div class="steps"><span>密碼資產盤點</span><span>風險評估</span><span>相容性測試</span><span>憑證、金鑰與設備分批升級</span></div>
+                <p>若監管指引落地，可能形成多年支出週期，但尚不能量化市場增量，也不能確認所有支出皆為原預算之外。</p>
+            </article>
+            <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3 cards">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                    <h3>資安平台</h3>
+                    <p>Cloudflare（NET）具集中部署、安全連線及邊緣網路優勢；Palo Alto Networks（PANW）可從資產可視性、企業網路與平台整合切入。兩者均須驗證產品能力、付費及實際訂單。
+                    </p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                    <h3>雲端巨頭</h3>
+                    <p>Microsoft、Alphabet、Amazon、Oracle 既可能承接客戶遷移需求，也承擔內部系統更新與維運成本。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                    <h3>加密資產與量子概念</h3>
+                    <p>盤前加密貨幣相關資產承壓，不代表區塊鏈已遭破解。Coinbase（COIN）面臨交易量波動、長期資產安全與信心風險；量子電腦製造與後量子防禦軟體是不同市場。</p>
+                </article>
+            </div>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                <h3>投資驗證與失效條件</h3>
+                <div class="table-shell" tabindex="0">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">時間</th>
+                                <th scope="col">追蹤方向</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>短期</td>
+                                <td>題材交易與估值波動，不能以股價代替商業驗證</td>
+                            </tr>
+                            <tr>
+                                <td>中期</td>
+                                <td>政府採購規格、遷移期限、追加預算</td>
+                            </tr>
+                            <tr>
+                                <td>長期</td>
+                                <td>合約金額、客戶留存、自由現金流</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="insight"><strong>論點下修條件</strong>
+                    <p>威脅仍停留在理論、遷移期限未提前，或供應商免費更新而無新增收入。</p>
+                </div>
+            </article>
+        </section>
+        <section id="software" class="report-section" aria-labelledby="software-title">
+            <h2 id="software-title" class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">02｜AI
+                軟體：從採用率到現金流</h2>
+            <p>兩家公司於 12 月 2 日盤後公布截至 2026 年 10 月 31 日的 2027 財年第三季財報。</p>
+            <div class="metric-grid">
+                <div class="metric negative">
+                    <div class="metric-label">Salesforce（CRM）</div>
+                    <div class="metric-value">−8.8%</div>
+                    <p>12/3 盤前一次報價</p>
+                </div>
+                <div class="metric positive">
+                    <div class="metric-label">Snowflake（SNOW）</div>
+                    <div class="metric-value">+5.3%</div>
+                    <p>12/3 盤前一次報價</p>
+                </div>
+                <div class="metric ">
+                    <div class="metric-label">Snowflake NRR</div>
+                    <div class="metric-value">129%</div>
+                    <p>符合公司統計口徑的既有客戶淨營收留存率</p>
+                </div>
+            </div>
+            <div class="grid gap-5 md:grid-cols-2  cards">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                    <h3>市場重新定價</h3>
+                    <div class="chart-shell"><canvas id="priceChart" role="img"
+                            aria-label="12/2 盤後一度與 12/3 盤前一次報價，單位 %；均為約數，非正式收盤。">12/2 盤後一度與 12/3 盤前一次報價，單位
+                            %；均為約數，非正式收盤。</canvas>
+                        <div class="chart-fallback" hidden>圖表未載入；完整數值見下方比較表。</div>
+                    </div>
+                    <p class="small">12/2 盤後一度與 12/3 盤前一次報價，單位 %；均為約數，非正式收盤。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                    <h3>第三季總營收年增率</h3>
+                    <div class="chart-shell"><canvas id="growthChart" role="img"
+                            aria-label="CRM 13%、SNOW 43%；相同為總營收年增率，不將產品營收混入比較。">CRM 13%、SNOW
+                            43%；相同為總營收年增率，不將產品營收混入比較。</canvas>
+                        <div class="chart-fallback" hidden>圖表未載入；完整數值見下方比較表。</div>
+                    </div>
+                    <p class="small">CRM 13%、SNOW 43%；相同為總營收年增率，不將產品營收混入比較。</p>
+                </article>
+            </div>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                <h3>FY2027 Q3 財報與行情比較</h3>
+                <div class="table-shell" tabindex="0">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">指標</th>
+                                <th scope="col">Salesforce（CRM）</th>
+                                <th scope="col">Snowflake（SNOW）</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>第三季總營收（億美元）</td>
+                                <td>約 116</td>
+                                <td>17.4</td>
+                            </tr>
+                            <tr>
+                                <td>總營收年增</td>
+                                <td>13%</td>
+                                <td>43%</td>
+                            </tr>
+                            <tr>
+                                <td>產品營收（億美元）</td>
+                                <td>未列</td>
+                                <td>16.8（年增 45%）</td>
+                            </tr>
+                            <tr>
+                                <td>GAAP 稀釋 EPS（美元）</td>
+                                <td>2.47</td>
+                                <td>未列</td>
+                            </tr>
+                            <tr>
+                                <td>調整後 EPS（美元）</td>
+                                <td>4.14（市場預估 3.44）</td>
+                                <td>未列</td>
+                            </tr>
+                            <tr>
+                                <td>營業現金流（億美元）</td>
+                                <td>16（年減 29%）</td>
+                                <td>未列</td>
+                            </tr>
+                            <tr>
+                                <td>自由現金流（億美元）</td>
+                                <td>15（年減 33%）</td>
+                                <td>約 1.66（現金流率約 10%）</td>
+                            </tr>
+                            <tr>
+                                <td>履約義務（億美元）</td>
+                                <td>cRPO 336（年增 14%）</td>
+                                <td>RPO 95.7（年增 21%）</td>
+                            </tr>
+                            <tr>
+                                <td>12/2 盤後一度</td>
+                                <td>約 -11%</td>
+                                <td>約 +8%</td>
+                            </tr>
+                            <tr>
+                                <td>12/3 盤前一次報價</td>
+                                <td>約 -8.8%</td>
+                                <td>約 +5.3%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>「未列」表示原報告未提供。cRPO 為短期剩餘履約義務，RPO 為剩餘履約義務，兩者期間口徑不同，不宜直接比較。</p>
+            </article>
+            <div class="grid gap-5 md:grid-cols-2  cards">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                    <h3>Salesforce｜有機成長壓力</h3>
+                    <p>Q4 營收財測 121.4–122.9 億美元，年增約 8%–10%，區間中值低於市場預估 123.4 億美元。全年營收預估中值僅上調 7,500 萬美元，匯率正貢獻減弱。</p>
+                    <p>Q3 包含 Informatica 併購約 4.7 億美元貢獻，不能將全部 13% 成長歸於 AI 或原有產品。投資收益及股票回購亦影響 EPS；單季現金流受收付款與季節性影響，全年 FCF
+                        成長財測仍約 4%–5%。</p>
+                    <p>Slackbot 月活躍使用者超過 200 萬、季增 75%，但採用率不等同新增收入。AI 代理人可能減少付費席次，需以用量計費、高階授權或新需求補足。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                    <h3>Snowflake｜消耗型收入</h3>
+                    <p>產品營收增速連續四季加快，全年產品營收財測由 60.7 億上調至 62.3 億美元（約 +2.6%）。過去 12 個月產品營收逾 100 萬美元的客戶達 906 家（年增 32%）。</p>
+                    <p>AI 代理人、資料分析及推論若於平台執行，可能帶動運算、儲存及資料服務消耗；但客戶成本控制、工作負載遷移及最佳化仍可能壓抑收入。</p>
+                    <p>需檢視 GAAP 獲利、股權薪酬稀釋與後續雲端採購成本。高營收成長不等於高資本回報率。</p>
+                </article>
+            </div>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                <h3>Microsoft × Snowflake｜Azure 合作承諾</h3>
+                <div class="metric-grid">
+                    <div class="metric ">
+                        <div class="metric-label">合作支出期間</div>
+                        <div class="metric-value">約 5 年</div>
+                        <p>未來跨年度承諾</p>
+                    </div>
+                    <div class="metric ">
+                        <div class="metric-label">Azure 支出承諾</div>
+                        <div class="metric-value">數十億美元級</div>
+                        <p>報告未列精確金額</p>
+                    </div>
+                </div>
+                <p>雙方將擴大產品整合與企業客戶合作，第三方 AI 平台可能帶動 Azure 需求；Snowflake 也可能增加對雲端供應商的依賴。若需求不足，長期採購義務可能壓縮毛利與現金流。</p>
+                <div class="insight"><strong>不可混淆</strong>
+                    <p>跨年度支出承諾不是 Microsoft 當季已認列收入，也不是 Snowflake 已取得相同金額的終端客戶營收。</p>
+                </div>
+            </article>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                <h3>AI 軟體的三層驗證</h3>
+                <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3 cards">
+                    <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                        <h3>01 採用率</h3>
+                        <p>使用者、代理人工作量、資料處理量。</p>
+                    </article>
+                    <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                        <h3>02 商業化</h3>
+                        <p>新增付費收入、客戶擴張、合約及履約義務。</p>
+                    </article>
+                    <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                        <h3>03 股東回報</h3>
+                        <p>扣除運算、研發、銷售、股權薪酬與資本投入後的每股可持續現金流。</p>
+                    </article>
+                </div>
+                <p>CRM 若有機營收再加速、AI 收入抵銷席次風險且 FCF 恢復較高成長，負面評價可能修正；SNOW 若產品增速放緩、留存率下降、雲端成本上升或估值透支，正面論點可能失效。</p>
+                <div class="insight"><strong>估值限制</strong>
+                    <p>缺少同一時點估值倍數、資本成本及長期現金流假設，不能由盤前漲跌直接判定哪一檔股票更便宜。</p>
+                </div>
+            </article>
+        </section>
+        <section id="satellite" class="report-section" aria-labelledby="satellite-title">
+            <h2 id="satellite-title" class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">
+                03｜低軌衛星：Amazon Leo 挑戰 Starlink</h2>
+            <div class="metric-grid">
+                <div class="metric ">
+                    <div class="metric-label">12/2 宣布投資</div>
+                    <div class="metric-value">近 20 億美元</div>
+                    <p>華盛頓州製造與研發擴張</p>
+                </div>
+                <div class="metric ">
+                    <div class="metric-label">新工廠預計具備生產能力</div>
+                    <div class="metric-value">2028 年</div>
+                    <p>未來目標，非已完成</p>
+                </div>
+                <div class="metric ">
+                    <div class="metric-label">整體製造能力規劃</div>
+                    <div class="metric-value">3 倍以上</div>
+                    <p>相對原有能力，未實現</p>
+                </div>
+            </div>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                <h3>在軌規模與投資計畫</h3>
+                <div class="metric-grid">
+                    <div class="metric ">
+                        <div class="metric-label">Amazon Leo 在軌衛星</div>
+                        <div class="metric-value">逾 400 顆</div>
+                        <p>截至公告時</p>
+                    </div>
+                    <div class="metric ">
+                        <div class="metric-label">Starlink 在軌衛星</div>
+                        <div class="metric-value">逾 11,000 顆</div>
+                        <p>當時產業報導</p>
+                    </div>
+                </div>
+                <p>不同來源的統計時點與在軌、營運衛星定義可能不同；以上為報告所列下限，非精確數量，不計算精確倍數。</p>
+                <div class="table-shell" tabindex="0">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">計畫項目</th>
+                                <th scope="col">報告內容</th>
+                                <th scope="col">狀態</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>西雅圖港生產設施</td>
+                                <td>約 70 萬平方英尺</td>
+                                <td>宣布規劃</td>
+                            </tr>
+                            <tr>
+                                <td>Bellevue</td>
+                                <td>研發與營運總部</td>
+                                <td>宣布規劃</td>
+                            </tr>
+                            <tr>
+                                <td>職位</td>
+                                <td>預計支援逾 1,400 個，含既有員工</td>
+                                <td>預計，非全數新增就業</td>
+                            </tr>
+                            <tr>
+                                <td>新工廠</td>
+                                <td>2028 年具備生產能力；整體製造能力提升至原有三倍以上</td>
+                                <td>未來目標</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+            <div class="grid gap-5 md:grid-cols-2  cards">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                    <h3>Starlink｜垂直整合優勢</h3>
+                    <p>SpaceX 整合衛星設計、製造、火箭發射及網路營運，可能降低協調成本、改善排程並加速規模化。衛星網路仍需地面站、頻譜、許可、終端設備、客服與持續替換衛星。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                    <h3>Amazon Leo｜部署瓶頸</h3>
+                    <p>更依賴外部發射供應商；產業報導指出原 2026 年中商用服務目標已延遲，11 月發射失敗造成衛星損失。製造擴張若無法配合發射頻率，可能形成庫存及資本占用。</p>
+                </article>
+            </div>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                <h3>AWS 綜效：從連線到企業服務</h3>
+                <p>偏遠礦區、能源設施、海運、航空及跨國企業可能同時需要連線、雲端資料處理與安全管理。Amazon 可望整合資料蒐集、傳輸與分析，潛在價值包括額外雲端服務及客戶留存。</p>
+                <div class="insight"><strong>策略推論，待驗證</strong>
+                    <p>AWS 綜效不是已公布新增營收或確定獲利；須以付費客戶、工作負載與合約金額驗證。零售物流、資料中心、衛星網路亦競爭資本，部署延遲或需求不足將延長回收期。</p>
+                </div>
+            </article>
+            <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3 cards">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                    <h3>SpaceX / Starlink</h3>
+                    <p>多供應商需求可能影響獲客成本、訂價權及大型合約利潤率；市場也可能共同擴張，競爭加劇不必然使營收下降。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                    <h3>Viasat（VSAT）</h3>
+                    <p>航空、海事及企業通訊合約可能面臨競爭，但服務區域、頻譜、軌道與客戶需求不同，不能把市場視為完全相同。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                    <h3>地面電信</h3>
+                    <p>偏遠區域覆蓋的補充，不是全面替代。密集區容量、室內覆蓋及成本仍需與光纖和地面網路競爭；本次公告並非直接手機通訊服務。</p>
+                </article>
+            </div>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                <h3>四個商業化關卡</h3>
+                <div class="table-shell" tabindex="0">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">關卡</th>
+                                <th scope="col">應追蹤的實際成果</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>供給</td>
+                                <td>實際在軌且可服務衛星數、發射頻率、有效覆蓋與容量</td>
+                            </tr>
+                            <tr>
+                                <td>市場</td>
+                                <td>商用啟動、付費客戶、企業合約、地區許可</td>
+                            </tr>
+                            <tr>
+                                <td>單位經濟</td>
+                                <td>製造、發射與替換成本、終端補貼、每用戶收入、頻寬利用率及每單位資料傳輸成本</td>
+                            </tr>
+                            <tr>
+                                <td>集團綜效</td>
+                                <td>AWS 客戶留存、使用量、企業合約價值</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="insight"><strong>資本回收判準</strong>
+                    <p>不因近 20 億美元投資公告直接上調短期 EPS；若只能靠低價搶客且成本持續偏高，長期回報假設須下修。</p>
+                </div>
+            </article>
+        </section>
+        <section id="watchlist" class="report-section" aria-labelledby="watchlist-title">
+            <h2 id="watchlist-title" class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">
+                公司追蹤｜從事件到商業成果</h2>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                <h3>跨產業追蹤清單</h3>
+                <p>依原報告所列重點公司及競爭者整理；可搜尋名稱、代號、主題或追蹤指標，亦可依產業篩選。</p>
+                <div class="filter-row">
+                    <div><label for="search">搜尋公司或指標</label><input id="search" type="search"
+                            placeholder="例如 CRM、現金流、衛星"></div>
+                    <div><label for="category">產業主題</label><select id="category">
+                            <option value="">全部主題</option>
+                            <option>加密安全</option>
+                            <option>AI 軟體</option>
+                            <option>低軌衛星</option>
+                        </select></div><button type="button" id="reset">清除篩選</button>
+                </div>
+                <p id="count" class="small" aria-live="polite"></p>
+                <div class="table-shell watch-table" tabindex="0">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">代號</th>
+                                <th scope="col">公司／事業</th>
+                                <th scope="col">主題</th>
+                                <th scope="col">商業角色</th>
+                                <th scope="col">追蹤指標</th>
+                                <th scope="col">風險／失效條件</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productRows">
+                            <tr>
+                                <td>NET</td>
+                                <td>Cloudflare</td>
+                                <td>加密安全</td>
+                                <td>集中部署、邊緣安全</td>
+                                <td>新付費功能、遷移訂單</td>
+                                <td>既有服務免費更新</td>
+                            </tr>
+                            <tr>
+                                <td>PANW</td>
+                                <td>Palo Alto Networks</td>
+                                <td>加密安全</td>
+                                <td>資產可視性、平台整合</td>
+                                <td>合約擴張、具體產品能力</td>
+                                <td>預算不增、訂單不落地</td>
+                            </tr>
+                            <tr>
+                                <td>MSFT</td>
+                                <td>Microsoft</td>
+                                <td>加密安全／AI 軟體</td>
+                                <td>雲端遷移及 Azure 合作</td>
+                                <td>客戶需求、實際收入認列</td>
+                                <td>內部更新成本、承諾未轉化</td>
+                            </tr>
+                            <tr>
+                                <td>GOOGL／GOOG</td>
+                                <td>Alphabet</td>
+                                <td>加密安全</td>
+                                <td>雲端新標準支援</td>
+                                <td>遷移需求、維運成本</td>
+                                <td>更新成本抵銷需求</td>
+                            </tr>
+                            <tr>
+                                <td>AMZN</td>
+                                <td>Amazon</td>
+                                <td>加密安全／低軌衛星</td>
+                                <td>雲端遷移、Leo 與 AWS</td>
+                                <td>發射、付費客戶、AWS 綜效</td>
+                                <td>部署延遲、資本回收</td>
+                            </tr>
+                            <tr>
+                                <td>ORCL</td>
+                                <td>Oracle</td>
+                                <td>加密安全</td>
+                                <td>雲端遷移服務</td>
+                                <td>新標準支援、客戶需求</td>
+                                <td>維運與更新成本</td>
+                            </tr>
+                            <tr>
+                                <td>COIN</td>
+                                <td>Coinbase</td>
+                                <td>加密安全</td>
+                                <td>加密資產風險傳導</td>
+                                <td>交易量、資產升級、客戶信心</td>
+                                <td>信心下降、治理與安全風險</td>
+                            </tr>
+                            <tr>
+                                <td>CRM</td>
+                                <td>Salesforce</td>
+                                <td>AI 軟體</td>
+                                <td>AI 代理人商業化</td>
+                                <td>有機營收、AI 新收入、FCF</td>
+                                <td>席次縮減、現金流疲弱</td>
+                            </tr>
+                            <tr>
+                                <td>SNOW</td>
+                                <td>Snowflake</td>
+                                <td>AI 軟體</td>
+                                <td>消耗型資料平台</td>
+                                <td>產品營收增速、NRR、FCF</td>
+                                <td>雲端成本、稀釋、估值透支</td>
+                            </tr>
+                            <tr>
+                                <td>—</td>
+                                <td>SpaceX / Starlink</td>
+                                <td>低軌衛星</td>
+                                <td>垂直整合及規模</td>
+                                <td>服務品質、容量、訂價及合約</td>
+                                <td>多供應商競爭、利潤率</td>
+                            </tr>
+                            <tr>
+                                <td>VSAT</td>
+                                <td>Viasat</td>
+                                <td>低軌衛星</td>
+                                <td>航空、海事與企業通訊</td>
+                                <td>既有客戶與合約</td>
+                                <td>低軌網路競爭</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+        <section id="conclusion" class="report-section" aria-labelledby="conclusion-title">
+            <h2 id="conclusion-title" class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">
+                綜合投資結論｜技術如何轉成股東價值</h2>
+            <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3 cards">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                    <h3>資安：支出提前</h3>
+                    <p>驗證實質新遷移訂單、追加預算、合約與留存；避免把理論威脅直接估成新增收入。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                    <h3>軟體：付費與回報</h3>
+                    <p>檢驗有機成長、客戶留存、每股現金流與資本成本，而非只看 AI 使用量。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                    <h3>衛星：回收資本</h3>
+                    <p>追蹤實際部署、付費客戶、單位經濟與集團綜效，不以規劃產能代替已實現營收。</p>
+                </article>
+            </div>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel">
+                <h3>接下來的市場觀察</h3>
+                <div class="table-shell" tabindex="0">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">事件</th>
+                                <th scope="col">報告中的觀察重點</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>12 月 4 日（預定）</td>
+                                <td>美國非農就業報告</td>
+                            </tr>
+                            <tr>
+                                <td>12 月</td>
+                                <td>聯準會政策會議</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>若利率預期提高，長回收期、依賴遠期獲利及資本投入的模式可能面臨較大估值波動；即使資金成本降低，仍應檢驗企業自身商業化，不把流動性改善等同獲利改善。</p>
+            </article>
+            <div class="closing">
+                <p>AI 與下一代網路創造了新的需求，但只有能將需求轉化為持續收入、競爭壁壘及自由現金流的公司，才有機會把科技革命轉化為長期股東價值。</p>
+            </div>
+        </section>
+    </main>
+    <footer class="bg-stone-800 text-stone-300 mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 巴菲特AI價值投資-AI浪潮下的三場價值重估。僅供參考，不構成投資建議。</p>
+            <p class="text-xs mt-1">資料來源：基於網路中AI加密安全、企業軟體與低軌衛星相關公開資料 (2026年12月3日)。</p>
+        </div>
+    </footer>
+    <script>
+        const productData = [["NET", "Cloudflare", "加密安全", "集中部署、邊緣安全", "新付費功能、遷移訂單", "既有服務免費更新"], ["PANW", "Palo Alto Networks", "加密安全", "資產可視性、平台整合", "合約擴張、具體產品能力", "預算不增、訂單不落地"], ["MSFT", "Microsoft", "加密安全／AI 軟體", "雲端遷移及 Azure 合作", "客戶需求、實際收入認列", "內部更新成本、承諾未轉化"], ["GOOGL／GOOG", "Alphabet", "加密安全", "雲端新標準支援", "遷移需求、維運成本", "更新成本抵銷需求"], ["AMZN", "Amazon", "加密安全／低軌衛星", "雲端遷移、Leo 與 AWS", "發射、付費客戶、AWS 綜效", "部署延遲、資本回收"], ["ORCL", "Oracle", "加密安全", "雲端遷移服務", "新標準支援、客戶需求", "維運與更新成本"], ["COIN", "Coinbase", "加密安全", "加密資產風險傳導", "交易量、資產升級、客戶信心", "信心下降、治理與安全風險"], ["CRM", "Salesforce", "AI 軟體", "AI 代理人商業化", "有機營收、AI 新收入、FCF", "席次縮減、現金流疲弱"], ["SNOW", "Snowflake", "AI 軟體", "消耗型資料平台", "產品營收增速、NRR、FCF", "雲端成本、稀釋、估值透支"], ["—", "SpaceX / Starlink", "低軌衛星", "垂直整合及規模", "服務品質、容量、訂價及合約", "多供應商競爭、利潤率"], ["VSAT", "Viasat", "低軌衛星", "航空、海事與企業通訊", "既有客戶與合約", "低軌網路競爭"]];
+        const search = document.getElementById('search'), category = document.getElementById('category'), tbody = document.getElementById('productRows'), count = document.getElementById('count');
+        function renderRows() { const term = search.value.trim().toLocaleLowerCase(); const selected = category.value; const filtered = productData.filter(r => (!selected || r[2].includes(selected)) && r.join(' ').toLocaleLowerCase().includes(term)); tbody.replaceChildren(); for (const r of filtered) { const tr = document.createElement('tr'); for (const c of r) { const td = document.createElement('td'); td.textContent = c; tr.append(td) } tbody.append(tr) } if (!filtered.length) { const tr = document.createElement('tr'), td = document.createElement('td'); td.colSpan = 6; td.textContent = '沒有符合條件的公司，請調整搜尋或篩選。'; tr.append(td); tbody.append(tr) } count.textContent = `顯示 ${filtered.length} / ${productData.length} 筆` }
+        search.addEventListener('input', renderRows); category.addEventListener('change', renderRows); document.getElementById('reset').addEventListener('click', () => { search.value = ''; category.value = ''; renderRows(); search.focus() }); renderRows();
+        const menuButton = document.getElementById('menuButton'), mobileNav = document.getElementById('mobileNav'); function toggleMenu(open) { mobileNav.hidden = !open; menuButton.setAttribute('aria-expanded', String(open)); menuButton.setAttribute('aria-label', open ? '關閉章節選單' : '開啟章節選單'); menuButton.firstElementChild.textContent = open ? '×' : '☰' } menuButton.addEventListener('click', () => toggleMenu(mobileNav.hidden)); mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(false))); document.addEventListener('keydown', e => { if (e.key === 'Escape' && !mobileNav.hidden) { toggleMenu(false); menuButton.focus() } }); matchMedia('(min-width:1001px)').addEventListener('change', e => { if (e.matches) toggleMenu(false) });
+        const sections = [...document.querySelectorAll('.report-section')], navLinks = [...document.querySelectorAll('.nav-link')]; function setActive(id) { navLinks.forEach(a => { let active = a.hash === '#' + id; a.classList.toggle('active-nav-link', active); a.classList.toggle('inactive-nav-link', !active); if (active) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current') }) } function activeSection() { let current = sections[0]; const line = document.querySelector('header').getBoundingClientRect().height + 55; for (const s of sections) { if (s.getBoundingClientRect().top <= line) current = s } if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8) current = sections.at(-1); setActive(current.id) } if ('IntersectionObserver' in window) { const observer = new IntersectionObserver(activeSection, { rootMargin: '-80px 0px -65% 0px', threshold: 0 }); sections.forEach(s => observer.observe(s)) } window.addEventListener('scroll', activeSection, { passive: true }); activeSection();
+        function initCharts() { if (typeof Chart === 'undefined') { document.querySelectorAll('.chart-fallback').forEach(x => x.hidden = false); return } Chart.defaults.font.family = 'system-ui, sans-serif'; Chart.defaults.color = '#475569'; const base = { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } }, tooltip: { callbacks: { label: c => `${c.dataset.label}: ${c.parsed.y > 0 ? '+' : ''}${c.parsed.y}%` } } }, scales: { y: { ticks: { callback: v => v + '%' }, grid: { color: '#e2e8f0' } }, x: { grid: { display: false } } } }; new Chart(document.getElementById('priceChart'), { type: 'bar', data: { labels: ['12/2 盤後一度', '12/3 盤前'], datasets: [{ label: 'Salesforce', data: [-11, -8.8], backgroundColor: '#b45309', borderRadius: 4 }, { label: 'Snowflake', data: [8, 5.3], backgroundColor: '#0284c7', borderRadius: 4 }] }, options: { ...base, scales: { ...base.scales, y: { ...base.scales.y, min: -15, max: 15 } } } }); new Chart(document.getElementById('growthChart'), { type: 'bar', data: { labels: ['Salesforce', 'Snowflake'], datasets: [{ label: '總營收年增率', data: [13, 43], backgroundColor: ['#64748b', '#0284c7'], borderRadius: 5, maxBarThickness: 90 }] }, options: { ...base, plugins: { ...base.plugins, legend: { display: false } }, scales: { ...base.scales, y: { ...base.scales.y, beginAtZero: true, max: 50 } } } }) } try { initCharts() } catch (e) { document.querySelectorAll('.chart-fallback').forEach(x => x.hidden = false); console.error(e) }
+    </script>
+</body>
+
+</html>
