@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="CoreWeave、Microsoft、Coinbase：從算力融資、AI 代理人互通到金融交易入口，分析成長定價權與每股價值。">
+    <title>巴菲特AI價值投資-AI算力與金融平台定價權</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 86px
+        }
+
+        body {
+            margin: 0;
+            background: #f5f5f4;
+            color: #292524;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            line-height: 1.75;
+            overflow-wrap: anywhere
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        button,
+        input,
+        select {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        .max-w-7xl {
+            max-width: 1280px
+        }
+
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto
+        }
+
+        .px-4 {
+            padding-left: 16px;
+            padding-right: 16px
+        }
+
+        .hero-mesh {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            background: radial-gradient(circle at 76% 16%, rgba(14, 165, 233, .25), transparent 35%), radial-gradient(circle at 5% 85%, rgba(56, 189, 248, .19), transparent 40%), linear-gradient(130deg, #0c253a, #0f3852 53%, #075985);
+        }
+
+        .hero-mesh::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+            background-size: 36px 36px
+        }
+
+        .hero-mesh>.hero-content {
+            position: relative;
+            z-index: 1
+        }
+
+        .hero-content {
+            padding: 48px 24px 46px;
+            color: #fff
+        }
+
+        .hero-content h1 {
+            font-size: clamp(28px, 4.1vw, 48px);
+            font-weight: 800;
+            line-height: 1.3;
+            max-width: 1000px;
+            margin: 0
+        }
+
+        .hero-content p {
+            max-width: 900px;
+            font-size: 17px;
+            color: #e0f2fe;
+            margin: 18px 0 0
+        }
+
+        .site-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: #fff;
+            border-bottom: 1px solid #e7e5e4;
+            box-shadow: 0 2px 10px #0f172a08
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            min-height: 66px
+        }
+
+        .brand {
+            font-size: 17px;
+            font-weight: 800;
+            color: #0c4a6e;
+            white-space: nowrap
+        }
+
+        .desktop-nav {
+            display: flex;
+            gap: 5px;
+            align-items: center
+        }
+
+        .nav-link {
+            font-size: 14px;
+            font-weight: 650;
+            padding: 9px 10px;
+            border-radius: 6px;
+            white-space: nowrap
+        }
+
+        .active-nav-link {
+            background: #e0f2fe;
+            color: #075985
+        }
+
+        .inactive-nav-link {
+            color: #57534e
+        }
+
+        .nav-link:hover {
+            background: #f0f9ff;
+            color: #075985
+        }
+
+        .menu-toggle {
+            display: none;
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            color: #075985;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 22px
+        }
+
+        .mobile-nav {
+            display: none
+        }
+
+        .mobile-nav.open {
+            display: grid;
+            padding: 8px 16px 12px;
+            gap: 3px
+        }
+
+        .mobile-nav .nav-link {
+            display: block
+        }
+
+        .report-section {
+            padding-top: 34px;
+            scroll-margin-top: 5px
+        }
+
+        .report-section h2 {
+            font-size: clamp(23px, 3vw, 30px);
+            font-weight: 750;
+            line-height: 1.4;
+            color: #292524;
+            margin: 0 0 24px;
+            border-bottom: 2px solid #0ea5e9;
+            padding-bottom: 10px
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0f172a0d;
+            border: 1px solid #e7e5e4;
+            padding: 24px;
+            margin-bottom: 20px;
+            min-width: 0
+        }
+
+        .card h3,
+        .subhead {
+            font-size: 19px;
+            line-height: 1.45;
+            font-weight: 750;
+            color: #0c4a6e;
+            margin: 0 0 12px
+        }
+
+        .card p {
+            margin: 9px 0
+        }
+
+        .card p:last-child {
+            margin-bottom: 0
+        }
+
+        .grid {
+            display: grid;
+            gap: 16px;
+            min-width: 0
+        }
+
+        .grid>.card {
+            margin-bottom: 0
+        }
+
+        .grid {
+            margin-bottom: 20px
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+            gap: 14px;
+            margin: 0 0 20px
+        }
+
+        .metric {
+            min-width: 0;
+            background: #fff;
+            border: 1px solid #dbeafe;
+            border-top: 3px solid #0284c7;
+            padding: 17px 18px;
+            border-radius: 10px
+        }
+
+        .metric-label {
+            font-size: 13px;
+            color: #475569;
+            font-weight: 700
+        }
+
+        .metric-value {
+            font-size: clamp(23px, 2.5vw, 30px);
+            font-weight: 800;
+            color: #075985;
+            line-height: 1.35;
+            margin: 7px 0;
+            font-variant-numeric: tabular-nums
+        }
+
+        .metric-note,
+        .muted {
+            font-size: 13px;
+            color: #57534e;
+            line-height: 1.65
+        }
+
+        .notice {
+            background: #eff6ff;
+            border-left: 4px solid #0284c7;
+            padding: 16px 20px;
+            margin: 0 0 20px;
+            border-radius: 0 8px 8px 0;
+            color: #1e3a5f
+        }
+
+        .status {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #475569;
+            background: #f1f5f9;
+            border-radius: 5px;
+            padding: 3px 9px
+        }
+
+        .status.done {
+            background: #ecfdf5;
+            color: #166534
+        }
+
+        .status.pending {
+            background: #fff7ed;
+            color: #9a3412
+        }
+
+        .example {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #f8fafc;
+            padding: 16px;
+            margin-top: 14px
+        }
+
+        .formula {
+            font-size: clamp(17px, 2.8vw, 24px);
+            font-weight: 750;
+            color: #075985;
+            margin: 10px 0
+        }
+
+        .bull {
+            border-top: 3px solid #059669
+        }
+
+        .base {
+            border-top: 3px solid #0284c7
+        }
+
+        .bear {
+            border-top: 3px solid #d97706
+        }
+
+        .pill-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 14px 0
+        }
+
+        .pill-row span {
+            font-size: 14px;
+            background: #e0f2fe;
+            color: #075985;
+            border-radius: 6px;
+            padding: 4px 12px
+        }
+
+        .chart-shell {
+            position: relative;
+            height: 300px;
+            width: 100%;
+            min-width: 0;
+            margin-top: 12px
+        }
+
+        .chart-shell canvas {
+            display: none
+        }
+
+        .chart-shell.ready canvas {
+            display: block
+        }
+
+        .chart-shell.ready .chart-fallback {
+            display: none
+        }
+
+        .chart-fallback {
+            display: grid;
+            gap: 12px;
+            align-content: center;
+            height: 100%
+        }
+
+        .fallback-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 6px;
+            background: #eff6ff;
+            font-size: 14px
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px
+        }
+
+        .steps div {
+            display: grid;
+            gap: 5px;
+            padding: 16px;
+            background: #f0f9ff;
+            border-radius: 8px
+        }
+
+        .steps b {
+            color: #0284c7;
+            font-size: 13px
+        }
+
+        .steps strong {
+            color: #0c4a6e
+        }
+
+        .steps span {
+            font-size: 14px;
+            color: #475569
+        }
+
+        .filterbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin: 16px 0
+        }
+
+        .filterbar label {
+            font-size: 13px;
+            font-weight: 700;
+            flex: 1;
+            min-width: 150px;
+            display: grid;
+            gap: 5px
+        }
+
+        .filterbar input,
+        .filterbar select {
+            min-width: 0;
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: #fff;
+            color: #292524
+        }
+
+        .table-wrap {
+            overflow: auto;
+            max-height: 620px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px
+        }
+
+        table {
+            border-collapse: separate;
+            border-spacing: 0;
+            width: 100%;
+            min-width: 850px;
+            font-size: 14px
+        }
+
+        th,
+        td {
+            padding: 12px 14px;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid #e7e5e4
+        }
+
+        th {
+            position: sticky;
+            top: 0;
+            background: #0c4a6e;
+            color: white;
+            font-weight: 700;
+            z-index: 1
+        }
+
+        td:first-child {
+            font-weight: 750;
+            color: #075985;
+            white-space: nowrap
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f8fafc
+        }
+
+        .takeaway {
+            font-size: 20px;
+            font-weight: 750;
+            color: #0c4a6e;
+            background: #e0f2fe;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 18px 0
+        }
+
+        .site-footer {
+            background: #292524;
+            color: #d6d3d1;
+            margin-top: 48px;
+            padding: 32px 16px;
+            text-align: center
+        }
+
+        .site-footer p {
+            margin: 0
+        }
+
+        .site-footer .text-xs {
+            font-size: 12px;
+            margin-top: 4px
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 3px solid #0ea5e9;
+            outline-offset: 2px
+        }
+
+        @media(min-width:768px) {
+
+            .cols2,
+            .cols3 {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            .steps {
+                grid-template-columns: repeat(4, minmax(0, 1fr))
+            }
+
+            .px-4 {
+                padding-left: 24px;
+                padding-right: 24px
+            }
+        }
+
+        @media(min-width:1024px) {
+            .cols3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr))
+            }
+
+            .px-4 {
+                padding-left: 32px;
+                padding-right: 32px
+            }
+        }
+
+        @media(max-width:1023px) {
+            .desktop-nav {
+                display: none
+            }
+
+            .menu-toggle {
+                display: block
+            }
+
+            .hero-content {
+                padding: 36px 16px
+            }
+
+            .card {
+                padding: 18px
+            }
+        }
+
+        @media(max-width:520px) {
+            .chart-shell {
+                height: 280px
+            }
+
+            .steps {
+                grid-template-columns: 1fr
+            }
+
+            .metric-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .metric {
+                padding: 12px
+            }
+
+            .metric-value {
+                font-size: 22px
+            }
+
+            .hero-content p {
+                font-size: 15px
+            }
+
+            .report-section {
+                padding-top: 26px
+            }
+
+            .takeaway {
+                font-size: 18px
+            }
+
+            .fallback-row {
+                flex-direction: column;
+                gap: 3px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-nav sticky top-0 z-50">
+        <div class="nav-inner max-w-7xl mx-auto px-4"><a class="brand" href="#top">巴菲特AI價值投資</a>
+            <nav class="desktop-nav" aria-label="桌面章節導覽"><a class="inactive-nav-link nav-link"
+                    href="#overview">核心觀點</a><a class="inactive-nav-link nav-link" href="#coreweave">CoreWeave</a><a
+                    class="inactive-nav-link nav-link" href="#microsoft">Microsoft</a><a
+                    class="inactive-nav-link nav-link" href="#coinbase">Coinbase</a><a
+                    class="inactive-nav-link nav-link" href="#comparison">商業模式</a><a class="inactive-nav-link nav-link"
+                    href="#watchlist">追蹤重點</a><a class="inactive-nav-link nav-link" href="#conclusion">結語</a></nav>
+            <button id="menuToggle" class="menu-toggle" aria-label="開啟章節選單" aria-controls="mobileNav"
+                aria-expanded="false" type="button">☰</button>
+        </div>
+        <nav id="mobileNav" class="mobile-nav" aria-label="手機章節導覽"><a class="inactive-nav-link nav-link"
+                href="#overview">核心觀點</a><a class="inactive-nav-link nav-link" href="#coreweave">CoreWeave</a><a
+                class="inactive-nav-link nav-link" href="#microsoft">Microsoft</a><a class="inactive-nav-link nav-link"
+                href="#coinbase">Coinbase</a><a class="inactive-nav-link nav-link" href="#comparison">商業模式</a><a
+                class="inactive-nav-link nav-link" href="#watchlist">追蹤重點</a><a class="inactive-nav-link nav-link"
+                href="#conclusion">結語</a></nav>
+    </header>
+    <section id="top" class="hero-mesh text-white" aria-labelledby="hero-heading">
+        <div class="hero-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 id="hero-heading">誰掌握下一輪成長的定價權？<br>從 AI 算力融資、代理人互通到金融交易入口</h1>
+            <p>2026 年 12 月 8 日｜從 CoreWeave 的資本與稀釋、Microsoft 的開放標準，到 Coinbase 的全方位交易策略，檢視企業如何將新增需求轉化為可持續的每股現金流。</p>
+        </div>
+    </section>
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="overview" class="report-section">
+            <h2 class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">前言｜從需求成長走向每股價值</h2>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>市場正在重新衡量成長品質</h3>
+                <p>AI 算力需求持續擴張、代理人嘗試開放互通、金融平台擴大交易場景，但產業成長不必然轉化為股東回報。本週聯準會利率會議使資金成本、回收速度、財務彈性與定價權更受重視。</p>
+                <p><strong>資料基準：</strong>美東時間 2026 年 12 月 8 日開盤前，以 12 月 7 日至 8 日已公開資訊為主，不含 12 月 8 日正常盤後財報或價格。</p>
+            </article>
+            <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 cols3">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                    <h3>CRWV｜算力資本</h3>
+                    <p>GPU 與資料中心的前期投入，能否轉化為足以抵銷利息、折舊與稀釋的現金流？</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                    <h3>MSFT｜企業工作入口</h3>
+                    <p>代理人互通降低轉換成本，企業治理、運算與整合能力能否維持定價權？</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                    <h3>COIN｜金融交易入口</h3>
+                    <p>跨資產服務能否降低交易週期依賴，並提升正常化獲利？</p>
+                </article>
+            </div>
+            <div class="notice">三家公司是不同商業模式的比較案例，並非同一條已簽約供應鏈，也不代表彼此新增合作。</div>
+        </section>
+        <section id="coreweave" class="report-section">
+            <h2 class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">第一章｜CoreWeave：融資與股東價值</h2>
+            <div class="metric-grid">
+                <div class="metric">
+                    <div class="metric-label">12/7 公布股權相關融資</div>
+                    <div class="metric-value">30 億美元</div>
+                    <div class="metric-note">預計 12/9 交割，仍有條件</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">9 月底待履行營收</div>
+                    <div class="metric-value">1,325 億美元</div>
+                    <div class="metric-note">非已認列營收或已收現金</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">2026 年資本支出／營收</div>
+                    <div class="metric-value">約 2.9 倍</div>
+                    <div class="metric-note">依公司全年展望中點計算</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">整體資金安排</div>
+                    <div class="metric-value">逾 95 億美元</div>
+                    <div class="metric-note">預計提供，非全部到帳</div>
+                </div>
+            </div>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>一、融資結構：組合價格不是普通股估值</h3>
+                <p>12/7 公布 Jane Street 向承銷商購買相關證券：700 萬股普通股、4,300 萬份預付權證，連同各自附帶的權證，每組發行價 60 美元；另有 5,000 萬份可分離權證，行使價 95
+                    美元。</p>
+                <div class="metric-grid">
+                    <div class="metric">
+                        <div class="metric-label">組合發行價</div>
+                        <div class="metric-value">$60</div>
+                        <div class="metric-note">較 12/4 收盤價高約 25%</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">可分離權證行使價</div>
+                        <div class="metric-value">$95</div>
+                        <div class="metric-note">較 12/4 收盤價高約 98%</div>
+                    </div>
+                </div>
+                <p>附帶權證有獨立經濟價值，60 美元不能視為 Jane Street 對普通股本身的估值，95 美元亦不是目標價。</p>
+            </article>
+            <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 cols3">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                    <h3>第四季市場增發所得</h3><span class="status done">公司披露</span>
+                    <p><strong>約 6.5 億美元</strong></p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                    <h3>新增客戶預付款</h3><span class="status pending">預期</span>
+                    <p><strong>逾 15 億美元</strong>，尚待落實。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                    <h3>延遲提領定期貸款</h3><span class="status pending">已定價</span>
+                    <p><strong>43 億美元</strong>，SOFR + 3 個百分點；不代表全數提領。</p>
+                </article>
+            </div>
+            <div class="notice">管理層展望：現有安排可支應截至 2027 年既有客戶訂單所需的剩餘母公司層級資本；不涵蓋所有未來新訂單，也不排除再融資。各類資金並非全數已到帳或均可自由支配。</div>
+            <div class="grid gap-4 md:grid-cols-2 cols2">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                    <h3>二、2026 年財務展望</h3>
+                    <p class="muted">單位：億美元；長條採指引區間中點，非實績。</p>
+                    <div class="chart-shell"><canvas id="crwvChart" role="img" aria-label="二、2026 年財務展望"></canvas>
+                        <div class="chart-fallback" id="crwvChartFallback">
+                            <div class="fallback-row"><span>營收</span><strong>130–133（中點 131.5）</strong></div>
+                            <div class="fallback-row"><span>調整後營業利益</span><strong>12.75–13.75（中點 13.25）</strong></div>
+                            <div class="fallback-row"><span>資本支出</span><strong>370–390（中點 380）</strong></div>
+                        </div>
+                    </div>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                    <h3>訂單與現金流之間的距離</h3>
+                    <p>依中點計算，調整後營業利益率約 10%。資本支出約為營收 2.9 倍，顯示仍處大量投入階段，不能把年度支出／營收比等同於單一資料中心終身投資報酬率。</p>
+                    <p>GPU、網路設備、電力與資料中心須先投入；收入認列仍受交付及服務可用性約束。應檢驗設備使用率、租用價格、電力、營運成本、折舊、資金成本與到期續租能力。</p>
+                </article>
+            </div>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>三、潛在稀釋：資金挹注與每股回報的取捨</h3>
+                <div class="metric-grid">
+                    <div class="metric">
+                        <div class="metric-label">普通股＋預付權證</div>
+                        <div class="metric-value">5,000 萬股</div>
+                        <div class="metric-note">對應普通股數</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">含額外權證全數行使</div>
+                        <div class="metric-value">最多 1 億股</div>
+                        <div class="metric-note">整筆交易對應新增普通股</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">額外權證假設現金行使</div>
+                        <div class="metric-value">47.5 億美元</div>
+                        <div class="metric-note">假設全數按 $95 行使之毛額</div>
+                    </div>
+                </div>
+                <p>預付權證已支付絕大部分價款，經濟上較接近普通股。額外權證能否行使取決於股價、條款及持有人決策；47.5 億美元並非已取得或必然取得的資金。</p>
+                <div class="example"><strong>稀釋示例（非 CRWV 實際稀釋率）</strong>
+                    <p>原股份 100 → 120，淨利增加 10%，每股盈餘變為 1.1 ÷ 1.2 ≈ 91.7%，約下降 8.3%。實際稀釋須依正式股本及權證行使等計算。</p>
+                </div>
+            </article>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>四、驗證時間軸</h3>
+                <p><strong>短期：</strong>12/9 是否完成交割、貸款及預付款是否落實。</p>
+                <p><strong>中期：</strong>2027 年收入轉換、設備交付、客戶集中度、資本支出與利息負擔。</p>
+                <p><strong>長期：</strong>營業現金流能否承擔設備更新與財務義務，並提高每股自由現金流。</p>
+            </article>
+            <h3 class="subhead">三種情境｜研究推演，非公司預測</h3>
+            <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 cols3">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card bull">
+                    <h3>樂觀情境</h3>
+                    <p>順利交付、資產利用率提高，新增營收及現金流抵銷融資成本與股數增加。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card base">
+                    <h3>基準情境</h3>
+                    <p>營收持續成長，但資本需求龐大，股東回報改善較慢。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card bear">
+                    <h3>悲觀情境</h3>
+                    <p>客戶付款或交付延遲、算力價格下滑、設備提前淘汰，迫使公司以不利條件再籌資。</p>
+                </article>
+            </div>
+        </section>
+        <section id="microsoft" class="report-section">
+            <h2 class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">第二章｜Microsoft：代理人互通與護城河
+            </h2>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>一、Interoperable Context 倡議</h3><span class="status pending">12/7 公布共同方向</span>
+                <p>Microsoft、NVIDIA、OpenAI 與 Notion 參與倡議，希望運用新舊標準，使不同 AI 代理人重複使用知識庫、工作指令、技能、外掛與工作成果。</p>
+                <div class="pill-row"><span>知識庫</span><span>工作指令</span><span>技能</span><span>外掛</span><span>工作成果</span>
+                </div>
+                <p>這不是已完成的通用 AI 平台；不代表聊天記錄、個人記憶及模型內部狀態可全面搬移，亦尚無全面落地時程或分潤安排。降低重複建置成本及擴大需求屬潛在機制，非已實現的生產力成果。</p>
+            </article>
+            <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 cols3">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                    <h3>二、護城河轉移：企業治理</h3>
+                    <p>Azure、Microsoft 365、企業身分與安全管理形成多層入口。即使客戶使用不同模型，仍可能需要運算、資料治理、權限管理與流程整合。這是研究推論，非已確認的新增營收。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                    <h3>治理不因互通而消失</h3>
+                    <p>金融機構可共用文件與技能標準，但代理人不能自然取得相同客戶資料權限；仍需要身分驗證、最小權限、交易授權、稽核及敏感資料控管。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                    <h3>三、開放的另一面：單位價格</h3>
+                    <p>客戶更容易比較模型價格、能力與延遲，可能帶來訂閱價格競爭、多雲分散及低成本模型替代。</p>
+                </article>
+            </div>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>使用量不等於收入或獲利</h3>
+                <div class="example"><strong>經濟效益示例（非 Microsoft 價格預測）</strong>
+                    <div class="formula">任務量 ×2 × 單次收入 40% = 原收入 80%</div>
+                    <p>其他條件不變下，收入反而下降 20%。需同時追蹤使用量、單位收入及推論成本。</p>
+                </div>
+            </article>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>四、投資判斷與驗證</h3>
+                <p><strong>短期：</strong>倡議的財務影響尚不可量化。<strong>中期：</strong>觀察多模型部署後是否仍掌握資料、身分、安全與運算入口。<strong>長期：</strong>新增
+                    AI 收入是否覆蓋資料中心折舊、基礎設施擴張與模型成本。</p>
+                <p>關鍵指標：Azure 運算需求、付費代理人採用率、續約率、企業客戶收入與扣除推論成本後的增量毛利。失效訊號是使用量增加，但付費轉換、留存或增量毛利持續低於預期。</p>
+            </article>
+            <h3 class="subhead">三種情境｜研究推演，非公司預測</h3>
+            <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 cols3">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card bull">
+                    <h3>樂觀情境</h3>
+                    <p>互通擴大企業需求，既有客戶關係及整合能力帶來較高增量獲利。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card base">
+                    <h3>基準情境</h3>
+                    <p>需求擴大但單價下降，收入增加而毛利改善有限。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card bear">
+                    <h3>悲觀情境</h3>
+                    <p>供應商分散，AI 資本投入無法取得相應回報。</p>
+                </article>
+            </div>
+        </section>
+        <section id="coinbase" class="report-section">
+            <h2 class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">第三章｜Coinbase：全方位金融平台</h2>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>一、Everything Exchange 成長方向</h3><span class="status pending">12/7 管理層說明</span>
+                <p>財務長 Alesia Haas 於 Goldman Sachs 金融服務產業會議說明，公司希望拓展可交易資產與合約、國際客戶、穩定幣應用及 AI 代理人金融服務。</p>
+            </article>
+            <div class="metric-grid">
+                <div class="metric">
+                    <div class="metric-label">Q3 加密貨幣交易量市占率</div>
+                    <div class="metric-value">10.7%</div>
+                    <div class="metric-note">10/29 公布第三季財報</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Q3 訂閱與服務占淨營收</div>
+                    <div class="metric-value">約 49%</div>
+                    <div class="metric-note">收入組合</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Q3 平台產品內平均 USDC</div>
+                    <div class="metric-value">約 220 億美元</div>
+                    <div class="metric-note">年增 49%</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Q3 付費會員數</div>
+                    <div class="metric-value">年增 24%</div>
+                    <div class="metric-note">非收入成長率</div>
+                </div>
+            </div>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>預測市場：年化速度不是全年收入</h3><span class="status pending">公司披露年化數字</span>
+                <p><strong>逾 2 億美元</strong>：依當時業務速度換算，非已認列全年收入，也非未來收入保證；產品及監管風險與傳統證券經紀不同。</p>
+            </article>
+            <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 cols3">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                    <h3>二、收入多元化</h3>
+                    <p>訂閱、資產保管、穩定幣、衍生性商品與其他金融服務，可能延長客戶使用時間、增加收入來源，減少對高波動交易活動的依賴。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                    <h3>新業務的新風險</h3>
+                    <p>穩定幣：利率及分潤；衍生品：風控與清算；借貸：信用與抵押品；跨境：各司法管轄區合規。需檢驗產品別貢獻利潤與資產留存。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                    <h3>三、AI 代理人金融入口</h3>
+                    <p>管理層長期願景：代理人可在授權下比較金融服務、管理支付或執行特定操作。穩定 API、保管及結算可能形成後端服務優勢，但尚非可支持估值的大規模收入。</p>
+                </article>
+            </div>
+            <div class="notice">代理人金融服務與 Microsoft 互通倡議僅有概念連結，不代表 Coinbase
+                參與工作小組或建立新合作。自動化仍須符合授權、身分驗證、適合度、限額、反洗錢、資安及責任歸屬要求。</div>
+            <div class="grid gap-4 md:grid-cols-2 cols2">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                    <h3>四、Q3 獲利指標比較</h3>
+                    <p class="muted">單位：億美元；不同會計與調整口徑，不可直接視為同一獲利指標。</p>
+                    <div class="chart-shell"><canvas id="coinChart" role="img" aria-label="四、Q3 獲利指標比較"></canvas>
+                        <div class="chart-fallback" id="coinChartFallback">
+                            <div class="fallback-row"><span>GAAP 淨利</span><strong>7.19</strong></div>
+                            <div class="fallback-row"><span>調整後淨利</span><strong>0.78</strong></div>
+                            <div class="fallback-row"><span>調整後 EBITDA</span><strong>3.33</strong></div>
+                        </div>
+                    </div>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                    <h3>正常化獲利是估值核心</h3>
+                    <p>GAAP 淨利與調整後淨利、調整後 EBITDA 差距顯著。應檢視非經常性或評價項目、調整口徑及實際現金流，不宜將單季 GAAP 淨利直接年化。</p>
+                    <p>未來數季驗證：非現貨業務實際貢獻利潤、客戶資產、留存率、低波動期正常化營業現金流。</p>
+                </article>
+            </div>
+            <h3 class="subhead">三種情境｜研究推演，非公司預測</h3>
+            <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 cols3">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card bull">
+                    <h3>樂觀情境</h3>
+                    <p>交易、資產保管與穩定幣交叉使用，降低收入波動並提升正常化獲利。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card base">
+                    <h3>基準情境</h3>
+                    <p>多元化持續，但收入仍與加密資產市場及利率高度相關。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card bear">
+                    <h3>悲觀情境</h3>
+                    <p>新產品競爭壓低費率、監管與資安成本上升，新增營收無法轉化為相應股東回報。</p>
+                </article>
+            </div>
+        </section>
+        <section id="comparison" class="report-section">
+            <h2 class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">第四章｜三種商業模式與定價權</h2>
+            <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 cols3">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                    <h3>CRWV｜資本報酬率</h3>
+                    <p><strong>價值來源：</strong>算力設備的全生命週期現金流。</p>
+                    <p><strong>主要風險：</strong>融資成本、折舊、設備淘汰與稀釋。</p>
+                    <p><strong>估值框架：</strong>設備生命週期現金流、資本結構、完全稀釋後股數。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                    <h3>MSFT｜企業服務獲利</h3>
+                    <p><strong>價值來源：</strong>既有企業生態系與資料、安全、身分及運算入口。</p>
+                    <p><strong>主要風險：</strong>平台鎖定下降、單位價格與推論成本。</p>
+                    <p><strong>估值框架：</strong>增量 AI 收入、毛利及自由現金流折現。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                    <h3>COIN｜正常化獲利</h3>
+                    <p><strong>價值來源：</strong>跨資產交易、保管及金融服務的客戶價值。</p>
+                    <p><strong>主要風險：</strong>交易波動、利率、費率競爭與監管成本。</p>
+                    <p><strong>估值框架：</strong>跨景氣週期正常化利潤與分部情境估值。</p>
+                </article>
+            </div>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>共同投資框架</h3>
+                <div class="steps">
+                    <div><b>01</b><strong>確認需求</strong><span>新增需求是否真實？</span></div>
+                    <div><b>02</b><strong>檢驗定價權</strong><span>單位經濟效益能否持續？</span></div>
+                    <div><b>03</b><strong>扣除全部成本</strong><span>資本支出、營運、稅負、融資與稀釋</span></div>
+                    <div><b>04</b><strong>回到每股價值</strong><span>長期股東現金流是否改善？</span></div>
+                </div>
+            </article>
+        </section>
+        <section id="watchlist" class="report-section">
+            <h2 class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">第五章｜投資策略與本週追蹤</h2>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>事件與基本面分開觀察</h3>
+                <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 cols3">
+                    <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                        <h3>本週｜聯準會</h3>
+                        <p>利率決議影響資本成本、估值及高成長股波動。市場反彈不代表融資或獲利風險解除。</p>
+                    </article>
+                    <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                        <h3>12/9｜CRWV</h3>
+                        <p>預計融資交割；觀察交割條件、信用市場與資本支出指引。</p>
+                    </article>
+                    <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                        <h3>後續財報｜MSFT、COIN</h3>
+                        <p>MSFT：雲端成長、AI 付費與資本回收。COIN：服務／交易收入組合、獲利及客戶資產。</p>
+                    </article>
+                </div>
+            </article>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>可搜尋的數據與驗證清單</h3>
+                <p class="muted">依原報告整理；可輸入股票代號、指標、數字或狀態，也可依公司篩選。</p>
+                <div class="filterbar"><label for="search">搜尋指標<input id="search" type="search"
+                            placeholder="例如：權證、USDC、毛利"></label><label for="companyFilter">公司<select id="companyFilter">
+                            <option value="">全部公司</option>
+                            <option>CRWV</option>
+                            <option>MSFT</option>
+                            <option>COIN</option>
+                        </select></label></div>
+                <p id="rowCount" class="muted" aria-live="polite"></p>
+                <div class="table-wrap" tabindex="0" aria-label="可橫向捲動的追蹤表格">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>公司</th>
+                                <th>指標／事件</th>
+                                <th>數值／內容</th>
+                                <th>狀態與口徑</th>
+                                <th>後續驗證</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataBody"></tbody>
+                    </table>
+                </div><noscript>
+                    <p>請啟用 JavaScript 使用搜尋表格。</p>
+                </noscript>
+            </article>
+            <div class="notice">原報告未建立完整即時股價、股本與財務預測模型，因此不提供未經支持的目標價或買賣訊號。</div>
+        </section>
+        <section id="conclusion" class="report-section">
+            <h2 class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">結語｜真正的成長，必須讓每一股更有價值</h2>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>更大的市場，不保證每家公司能賺到更多錢</h3>
+                <p>CoreWeave 的融資說明算力擴張需要資本；Microsoft 的互通倡議顯示平台護城河正在重塑；Coinbase 的全方位交易策略反映金融業者爭奪更廣泛的客戶關係。</p>
+                <div class="takeaway">下一輪定價權的核心，不只是 GPU、AI 使用者或交易商品數量，而是以合理資金成本維持競爭優勢，將收入轉化為可持續的每股現金流。</div>
+                <p>每次面對融資、平台策略或新商業機會，都應區分企業規模是否擴張，以及既有股東的長期價值是否增加。</p>
+            </article>
+        </section>
+    </main>
+    <footer class="site-footer bg-stone-800 text-stone-300 mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 巴菲特AI價值投資-AI算力與金融平台定價權。僅供參考，不構成投資建議。</p>
+            <p class="text-xs mt-1">資料來源：基於網路中 CoreWeave、Microsoft、Coinbase 相關公開資料 (2026年12月8日)。</p>
+        </div>
+    </footer>
+    <script>
+        const productData = [["CRWV", "股權相關融資", "30 億美元", "12/7 公布；預計 12/9 交割", "交割條件是否滿足"], ["CRWV", "第四季市場增發所得", "約 6.5 億美元", "公司披露", "資金用途"], ["CRWV", "客戶預付款", "逾 15 億美元", "預期", "實際入帳與付款時程"], ["CRWV", "延遲提領貸款", "43 億美元；SOFR + 3 個百分點", "已定價", "實際提領與利息負擔"], ["CRWV", "待履行營收", "約 1,325 億美元", "截至 9 月底；非已認列營收", "2027 年轉換、交付及客戶集中度"], ["CRWV", "2026 年營收指引", "130–133 億美元", "公司展望", "實績與收入轉換"], ["CRWV", "2026 年調整後營業利益指引", "12.75–13.75 億美元", "公司展望", "利潤及現金流"], ["CRWV", "2026 年資本支出指引", "370–390 億美元", "公司展望", "資本支出與設備回報"], ["CRWV", "額外權證行使", "最多額外 5,000 萬股；47.5 億美元毛額", "全數按 $95 現金行使假設", "實際行使及股本稀釋"], ["MSFT", "Interoperable Context", "尚無全面實作時程或分潤安排", "12/7 倡議", "標準落地、企業治理入口"], ["MSFT", "AI 付費與獲利", "原文未量化", "待驗證", "採用率、續約、客戶收入、增量毛利"], ["MSFT", "AI 資本支出回收", "原文未量化", "待驗證", "Azure 成長、折舊、現金流"], ["COIN", "加密貨幣交易量市占", "10.7%", "Q3 公告", "交易市場競爭"], ["COIN", "訂閱與服務收入占淨營收", "約 49%", "Q3 公告", "收入組合與貢獻利潤"], ["COIN", "平均 USDC 餘額", "約 220 億美元；年增 49%", "Q3 平台產品內", "客戶資產、利率與分潤"], ["COIN", "付費會員數", "年增 24%", "Q3 公告", "留存率"], ["COIN", "預測市場收入", "年化逾 2 億美元", "公司披露年化速度", "實際認列及監管風險"], ["COIN", "GAAP 淨利／調整後淨利／調整後 EBITDA", "7.19／0.78／3.33 億美元", "Q3 公告；口徑不同", "正常化利潤及營業現金流"], ["COIN", "代理人金融服務", "未量化大規模收入", "管理層長期願景", "合規、授權及實際變現"]];
+        const menuToggle = document.getElementById('menuToggle'), mobileNav = document.getElementById('mobileNav');
+        function setMenu(open) { mobileNav.classList.toggle('open', open); menuToggle.setAttribute('aria-expanded', String(open)); menuToggle.setAttribute('aria-label', open ? '關閉章節選單' : '開啟章節選單'); menuToggle.textContent = open ? '✕' : '☰'; }
+        menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
+        const navLinks = [...document.querySelectorAll('.nav-link')]; const sections = [...document.querySelectorAll('.report-section')];
+        function activate(id) { navLinks.forEach(a => { const active = a.hash === '#' + id; a.classList.toggle('active-nav-link', active); a.classList.toggle('inactive-nav-link', !active); if (active) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); }); }
+        navLinks.forEach(a => a.addEventListener('click', () => { setMenu(false); activate(a.hash.slice(1)); }));
+        window.addEventListener('resize', () => { if (innerWidth >= 1024) setMenu(false); }); document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+        function updateActive() { let current = sections[0].id; const offset = document.querySelector('.site-nav').offsetHeight + 40; for (const s of sections) { if (s.getBoundingClientRect().top <= offset) current = s.id; } if (window.scrollY + innerHeight >= document.documentElement.scrollHeight - 5) current = sections[sections.length - 1].id; activate(current); }
+        if ('IntersectionObserver' in window) { const observer = new IntersectionObserver(updateActive, { rootMargin: '-85px 0px -55% 0px', threshold: 0 }); sections.forEach(s => observer.observe(s)); } window.addEventListener('scroll', updateActive, { passive: true }); updateActive();
+        const search = document.getElementById('search'), company = document.getElementById('companyFilter'), tbody = document.getElementById('dataBody');
+        function renderTable() { const q = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean); const found = productData.filter(row => (!company.value || row[0] === company.value) && q.every(term => row.join(' ').toLowerCase().includes(term))); tbody.replaceChildren(); for (const row of found) { const tr = document.createElement('tr'); for (const value of row) { const td = document.createElement('td'); td.textContent = value; tr.appendChild(td); } tbody.appendChild(tr); } if (!found.length) { const tr = document.createElement('tr'), td = document.createElement('td'); td.colSpan = 5; td.textContent = '找不到符合條件的資料。'; tr.appendChild(td); tbody.appendChild(tr); } document.getElementById('rowCount').textContent = `顯示 ${found.length} / ${productData.length} 筆資料`; }
+        search.addEventListener('input', renderTable); company.addEventListener('change', renderTable); renderTable();
+        function makeChart(id, labels, values, notes, colors) { if (typeof Chart === 'undefined') return; const canvas = document.getElementById(id); const shell = canvas.parentElement; try { shell.classList.add('ready'); new Chart(canvas, { type: 'bar', data: { labels, datasets: [{ label: '億美元', data: values, backgroundColor: colors, borderRadius: 6, borderSkipped: false }] }, options: { responsive: true, maintainAspectRatio: false, indexAxis: 'y', layout: { padding: { right: 10 } }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => notes[ctx.dataIndex] } } }, scales: { x: { beginAtZero: true, title: { display: true, text: '億美元' }, ticks: { color: '#57534e' } }, y: { ticks: { color: '#292524', font: { size: 12 } }, grid: { display: false } } } } }); } catch (err) { shell.classList.remove('ready'); console.warn(err); } }
+        makeChart('crwvChart', ['營收', '調整後營業利益', '資本支出'], [131.5, 13.25, 380], ['130–133 億美元；中點 131.5', '12.75–13.75 億美元；中點 13.25', '370–390 億美元；中點 380'], ['#0284c7', '#64748b', '#0f766e']);
+        makeChart('coinChart', ['GAAP 淨利', '調整後淨利', '調整後 EBITDA'], [7.19, 0.78, 3.33], ['7.19 億美元', '0.78 億美元', '3.33 億美元'], ['#0284c7', '#64748b', '#0f766e']);
+    </script>
+</body>
+
+</html>
