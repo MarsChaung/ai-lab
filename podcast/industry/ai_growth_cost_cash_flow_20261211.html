@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="2026年12月11日美股投資報告：輝達出口合規、Ciena毛利與自由現金流、Costco正常化獲利及資本回報。">
+    <title>巴菲特AI價值投資-成長的代價與現金流考驗</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #243446;
+            --muted: #526479;
+            --line: #dce5ed;
+            --blue: #0284c7
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 88px
+        }
+
+        body {
+            margin: 0;
+            background: #f4f7fa;
+            color: var(--ink);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            font-size: 16px;
+            line-height: 1.75
+        }
+
+        button,
+        input {
+            font: inherit
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        .max-w-7xl,
+        .wrap {
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 24px;
+            padding-right: 24px
+        }
+
+        .hero-mesh {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            background: radial-gradient(circle at 76% 16%, rgba(14, 165, 233, .25), transparent 35%), radial-gradient(circle at 5% 85%, rgba(56, 189, 248, .19), transparent 40%), linear-gradient(130deg, #0c253a, #0f3852 53%, #075985);
+        }
+
+        .hero-mesh::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+            background-size: 36px 36px
+        }
+
+        .hero-mesh>.hero-content {
+            position: relative;
+            z-index: 1
+        }
+
+        .hero-content {
+            padding-top: 52px;
+            padding-bottom: 52px;
+            color: white
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2rem, 4vw, 3.1rem);
+            line-height: 1.28;
+            font-weight: 800;
+            margin: 0;
+            max-width: 1000px;
+            letter-spacing: -.025em
+        }
+
+        .hero-content>p {
+            max-width: 950px;
+            color: #e0f2fe;
+            font-size: 1.08rem;
+            margin: 18px 0 0
+        }
+
+        .hero-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 26px
+        }
+
+        .hero-metrics .metric {
+            background: rgba(255, 255, 255, .09);
+            border: 1px solid rgba(255, 255, 255, .22);
+            color: white
+        }
+
+        .hero-metrics .metric-label,
+        .hero-metrics .metric-note {
+            color: #dbeafe
+        }
+
+        .hero-metrics .metric-value {
+            color: white
+        }
+
+        .site-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+            box-shadow: 0 3px 14px #0f172a0a
+        }
+
+        .nav-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            min-height: 66px
+        }
+
+        .brand {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #0c4a6e;
+            white-space: nowrap
+        }
+
+        .desktop-nav {
+            display: flex;
+            align-items: center;
+            gap: 4px
+        }
+
+        .nav-link {
+            display: block;
+            padding: 9px 10px;
+            font-size: .86rem;
+            font-weight: 650;
+            border-radius: 6px;
+            white-space: nowrap
+        }
+
+        .active-nav-link {
+            background: #e0f2fe;
+            color: #075985
+        }
+
+        .inactive-nav-link {
+            color: #475569
+        }
+
+        .nav-link:hover {
+            background: #f0f9ff;
+            color: #075985
+        }
+
+        .menu-btn {
+            display: none;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: white;
+            padding: 6px 11px;
+            color: #075985
+        }
+
+        .mobile-nav {
+            padding: 4px 24px 12px
+        }
+
+        .mobile-nav[hidden] {
+            display: none !important
+        }
+
+        .report-main {
+            padding-top: 22px;
+            padding-bottom: 0
+        }
+
+        .meta {
+            font-size: .84rem;
+            color: var(--muted);
+            padding: 14px 0 26px;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 30px
+        }
+
+        .report-section {
+            margin: 0 0 45px;
+            scroll-margin-top: 15px
+        }
+
+        .report-section h2 {
+            font-size: clamp(1.45rem, 3vw, 1.875rem);
+            font-weight: 750;
+            color: #292524;
+            margin: 0 0 22px;
+            border-bottom: 2px solid #0ea5e9;
+            padding-bottom: 10px;
+            line-height: 1.4
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #e0e7ee;
+            border-radius: 12px;
+            box-shadow: 0 5px 18px #1e3a5f09;
+            padding: 24px;
+            margin: 0 0 20px;
+            min-width: 0;
+            overflow-wrap: anywhere
+        }
+
+        .panel h3 {
+            font-size: 1.15rem;
+            font-weight: 750;
+            line-height: 1.45;
+            color: #0c4a6e;
+            margin: 0 0 13px
+        }
+
+        .panel p {
+            margin: 0 0 12px
+        }
+
+        .panel p:last-child {
+            margin-bottom: 0
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 20px
+        }
+
+        .card-grid .panel {
+            margin: 0
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 20px
+        }
+
+        .metric {
+            min-width: 0;
+            border: 1px solid var(--line);
+            background: #fff;
+            border-radius: 10px;
+            padding: 17px 19px;
+            overflow-wrap: anywhere
+        }
+
+        .metric-label {
+            font-size: .88rem;
+            color: var(--muted);
+            font-weight: 650
+        }
+
+        .metric-value {
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            line-height: 1.35;
+            font-weight: 800;
+            color: #075985;
+            font-variant-numeric: tabular-nums;
+            margin: 5px 0
+        }
+
+        .metric-note {
+            color: var(--muted);
+            font-size: .82rem
+        }
+
+        .note {
+            background: #eff6ff;
+            border-left: 4px solid #0284c7;
+            border-radius: 6px;
+            padding: 13px 16px;
+            margin: 14px 0;
+            color: #164366;
+            font-size: .93rem;
+            overflow-wrap: anywhere
+        }
+
+        .note.warning {
+            background: #fff7ed;
+            border-color: #d97706;
+            color: #854d0e
+        }
+
+        .note.positive {
+            background: #ecfdf5;
+            border-color: #0f766e;
+            color: #115e59
+        }
+
+        .note:last-child {
+            margin-bottom: 0
+        }
+
+        .chart-shell {
+            height: 265px;
+            position: relative;
+            width: 100%;
+            margin: 14px 0;
+            min-width: 0
+        }
+
+        .chart-shell.no-chart {
+            display: none
+        }
+
+        .chart-sub {
+            font-size: .86rem;
+            color: var(--muted)
+        }
+
+        .chart-values {
+            overflow-x: auto;
+            margin-top: 14px
+        }
+
+        table {
+            border-collapse: separate;
+            border-spacing: 0;
+            width: 100%;
+            font-size: .88rem;
+            text-align: left
+        }
+
+        th,
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top
+        }
+
+        th {
+            font-weight: 700
+        }
+
+        thead th {
+            background: #eaf2f8;
+            color: #23415a;
+            position: sticky;
+            top: 0;
+            z-index: 1
+        }
+
+        .chart-values td {
+            text-align: right;
+            font-variant-numeric: tabular-nums
+        }
+
+        .chart-values thead th:not(:first-child) {
+            text-align: right
+        }
+
+        .table-scroll {
+            overflow: auto;
+            max-height: 540px;
+            border: 1px solid var(--line);
+            border-radius: 8px
+        }
+
+        .tracking-table {
+            min-width: 780px
+        }
+
+        .tracking-table tbody tr:nth-child(even) {
+            background: #f8fafc
+        }
+
+        .search-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 0 0 14px
+        }
+
+        .search-row input {
+            flex: 1;
+            min-width: 0;
+            padding: 10px 12px;
+            border: 1px solid #a9bacb;
+            border-radius: 7px;
+            background: white;
+            color: #243446
+        }
+
+        .search-row button {
+            padding: 10px 14px;
+            border: 1px solid #a9bacb;
+            background: #f8fafc;
+            border-radius: 7px;
+            color: #334155
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: .85rem
+        }
+
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px
+        }
+
+        .scenario-grid .panel {
+            margin: 0;
+            border-top: 4px solid #0284c7
+        }
+
+        .scenario-grid .optimistic {
+            border-top-color: #0f766e
+        }
+
+        .scenario-grid .pessimistic {
+            border-top-color: #d97706
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin: 0 0 20px
+        }
+
+        .step {
+            background: #eaf2f8;
+            padding: 18px;
+            border-radius: 9px
+        }
+
+        .step strong {
+            display: block;
+            color: #075985;
+            margin-bottom: 5px
+        }
+
+        .closing {
+            background: #e9f2f8;
+            border: 1px solid #cbddea;
+            padding: 24px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 650;
+            color: #0c4a6e
+        }
+
+        .footer {
+            background: #292524;
+            color: #d6d3d1;
+            margin-top: 48px;
+            padding: 30px 0;
+            text-align: center
+        }
+
+        .footer p {
+            margin: 0
+        }
+
+        .footer .text-xs {
+            font-size: .76rem;
+            margin-top: 5px
+        }
+
+        :focus-visible {
+            outline: 3px solid #0ea5e9;
+            outline-offset: 3px
+        }
+
+        @media(max-width:900px) {
+            .desktop-nav {
+                display: none
+            }
+
+            .menu-btn {
+                display: block
+            }
+
+            .metrics {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            .scenario-grid {
+                grid-template-columns: 1fr
+            }
+
+            .steps {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:600px) {
+
+            .wrap,
+            .max-w-7xl {
+                padding-left: 16px;
+                padding-right: 16px
+            }
+
+            .hero-content {
+                padding-top: 34px;
+                padding-bottom: 34px
+            }
+
+            .hero-metrics,
+            .card-grid {
+                grid-template-columns: 1fr
+            }
+
+            .hero-metrics {
+                gap: 9px
+            }
+
+            .hero-metrics .metric {
+                padding: 12px 15px
+            }
+
+            .hero-metrics .metric-value {
+                font-size: 1.55rem
+            }
+
+            .metrics {
+                gap: 9px
+            }
+
+            .metric {
+                padding: 12px
+            }
+
+            .panel {
+                padding: 17px
+            }
+
+            .chart-shell {
+                height: 240px
+            }
+
+            .report-section {
+                margin-bottom: 32px
+            }
+
+            .search-row {
+                gap: 8px
+            }
+
+            .search-row input {
+                width: 100%;
+                flex-basis: 100%
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-nav sticky top-0 z-50">
+        <div class="wrap nav-wrap"><a class="brand" href="#top">巴菲特AI價值投資</a>
+            <nav class="desktop-nav" aria-label="章節導航"><a href="#macro" class="nav-link inactive-nav-link">總體環境</a><a
+                    href="#nvidia" class="nav-link inactive-nav-link">輝達</a><a href="#ciena"
+                    class="nav-link inactive-nav-link">Ciena</a><a href="#costco"
+                    class="nav-link inactive-nav-link">Costco</a><a href="#scenarios"
+                    class="nav-link inactive-nav-link">情境分析</a><a href="#strategy"
+                    class="nav-link inactive-nav-link">投資追蹤</a><a href="#conclusion"
+                    class="nav-link inactive-nav-link">結語</a></nav><button id="menu-toggle" class="menu-btn"
+                type="button" aria-label="開啟章節選單" aria-controls="mobile-nav" aria-expanded="false">☰ 選單</button>
+        </div>
+        <nav id="mobile-nav" class="mobile-nav" aria-label="手機章節導航" hidden><a href="#macro"
+                class="nav-link inactive-nav-link">總體環境</a><a href="#nvidia" class="nav-link inactive-nav-link">輝達</a><a
+                href="#ciena" class="nav-link inactive-nav-link">Ciena</a><a href="#costco"
+                class="nav-link inactive-nav-link">Costco</a><a href="#scenarios"
+                class="nav-link inactive-nav-link">情境分析</a><a href="#strategy"
+                class="nav-link inactive-nav-link">投資追蹤</a><a href="#conclusion"
+                class="nav-link inactive-nav-link">結語</a></nav>
+    </header>
+    <section id="top" class="hero-mesh text-white" aria-labelledby="hero-heading">
+        <div class="hero-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 id="hero-heading">成長的代價：輝達、Ciena 與 Costco 的現金流考驗</h1>
+            <p>聯準會升息與AI融資疑慮使市場重新衡量成長的代價。輝達的設備所有權合規方案、Ciena的毛利與現金回收落差，以及Costco會員制與一次性收益，指向同一個核心問題：成長需要投入多少資本，最終又能創造多少可持續的每股現金流？
+            </p>
+            <div class="hero-metrics">
+                <div class="metric">
+                    <div class="metric-label">聯邦基金利率目標區間</div>
+                    <div class="metric-value">4.00%–4.25%</div>
+                    <div class="metric-note">12月9日升息一碼</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Ciena FY2026 營收／簡化FCF成長</div>
+                    <div class="metric-value">35.6%／2.8%</div>
+                    <div class="metric-note">需求成長未等比例轉化為現金流</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Costco FY2027 Q1 EPS 成長</div>
+                    <div class="metric-value">25.8%／13.6%</div>
+                    <div class="metric-note">報表增幅／本文簡化調整增幅</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <main class="wrap report-main">
+        <div class="meta">美股投資深度報告｜2026年12月11日（星期五）<br>研究截點：美東 12月11日 09:26／台灣
+            22:26；僅納入盤前已公開事件，不含當日常規交易結果。<br>焦點企業：NVIDIA（NVDA）、Ciena（CIEN）、Costco（COST）</div>
+        <section id="macro" class="report-section">
+            <h2 class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">一、總體環境｜AI需求與資本成本</h2>
+            <div class="metrics grid md:grid-cols-2 lg:grid-cols-3">
+                <div class="metric">
+                    <div class="metric-label">11月 CPI 年增</div>
+                    <div class="metric-value">3.7%</div>
+                    <div class="metric-note">月減0.1%</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">11月核心 CPI 年增</div>
+                    <div class="metric-value">2.9%</div>
+                    <div class="metric-note">扣除食品與能源</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">高收益債利差</div>
+                    <div class="metric-value">377 bp</div>
+                    <div class="metric-note">11月下旬一度達此水準；三個月擴大117 bp</div>
+                </div>
+            </div>
+            <div class="card-grid grid md:grid-cols-2">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel ">
+                    <h3>通膨與利率壓力</h3>
+                    <p>12月9日聯準會升息一碼；12月10日公布的CPI顯示汽油價格月減8.6%，但通膨尚未解除。聯準會2%目標以PCE衡量，不是CPI。</p>
+                    <p>12月10日美股廣泛賣壓，反映通膨、利率與AI投資回收疑慮；不能解讀為AI需求突然消失。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel ">
+                    <h3>信用市場與投資回收</h3>
+                    <p>12月11日媒體引述ICE-BofA數據：高收益債利差擴大，較高基準利率與風險溢酬可能降低新增融資效益。</p>
+                    <div class="note warning">原始利差時間序列未經報告獨立核對；此為整體高收益公司債市場，非AI專屬利差，不可將變動全歸因於AI舉債。</div>
+                </article>
+            </div>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel ">
+                <h3>三家公司呈現的不同資本壓力</h3>
+                <p>輝達：設備所有權與合規責任重新分配。Ciena：真實網路需求能否轉化為毛利與現金。Costco：會員收入具韌性，但須區分一次性收益與持續獲利。</p>
+            </article>
+        </section>
+        <section id="nvidia" class="report-section">
+            <h2 class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">二、輝達｜設備所有權與合規責任</h2>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel ">
+                <h3>12月10日聽證會：提出合規安排</h3>
+                <p>黃仁勳出席美國眾議院情報委員會非公開聽證會，提出針對部分海外區域型雲端服務商供應完整AI系統，計畫保留系統所有權，搭配地點追蹤、客戶資訊揭露及定期實地檢查，以降低未經授權轉售或轉運風險。</p>
+                <div class="note warning">此為擬議安排，並非監管機關已全面核准的營運方案；適用客戶、數量、金額、付款及實施時點均未充分公開，不能視為所有GPU全面租賃化。</div>
+            </article>
+            <div class="card-grid grid md:grid-cols-2">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel ">
+                    <h3>所有權與收入認列不可混為一談</h3>
+                    <p>傳統銷售由客戶負責購置設備，供應商於符合收入認列條件時確認收入。保留法律所有權不必然等於保留會計控制權，需依合約及適用準則判斷。</p>
+                    <p>可能結構包括客戶預付、按期支付使用費或第三方融資；各自影響資產占用、折舊、淘汰、違約及收款風險。若輝達自行出資長期回收，資本密集度可能增加。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel ">
+                    <h3>合規成本也可能形成壁壘</h3>
+                    <p>若追蹤及稽核使輝達合法服務原先難以承作的海外市場，保留部分訂單、降低出口風險，長期價值可能超過成本。系統部署、軟體及合規能力亦可能提高進入門檻。</p>
+                    <p>關鍵是增量現金報酬能否補償資本占用、信用及監管風險。</p>
+                </article>
+            </div>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel ">
+                <h3>資金成本敏感度｜純假設示例</h3>
+                <div class="metrics grid md:grid-cols-2 lg:grid-cols-3">
+                    <div class="metric">
+                        <div class="metric-label">假設專案本金</div>
+                        <div class="metric-value">10億美元</div>
+                        <div class="metric-note">全額占用</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">年資金成本增加</div>
+                        <div class="metric-value">1 個百分點</div>
+                        <div class="metric-note">假設條件</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">每年額外成本</div>
+                        <div class="metric-value">1,000萬美元</div>
+                        <div class="metric-note">本金 × 增加的利率</div>
+                    </div>
+                </div>
+                <div class="note ">不是輝達公布的投資規模或融資條件。若設備提前淘汰或使用率不足，報酬可能進一步下降。</div>
+            </article>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel ">
+                <h3>研究里程碑</h3>
+                <p>短期：監管進展、適用客戶範圍與合約。未來兩至四季：設備資產、資本支出、應收款及營業現金流相對營收。中長期：自由現金流與投入資本報酬率是否遭稀釋；若資產占用增加、回收拉長而監管風險未下降，需重新評估。
+                </p>
+            </article>
+        </section>
+        <section id="ciena" class="report-section">
+            <h2 class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">三、Ciena｜高速成長與毛利落差</h2>
+            <div class="metrics grid md:grid-cols-2 lg:grid-cols-3">
+                <div class="metric">
+                    <div class="metric-label">FY2026 Q4 營收</div>
+                    <div class="metric-value">約18億美元</div>
+                    <div class="metric-note">年增33%</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">FY2026 全年營收</div>
+                    <div class="metric-value">約64.7億美元</div>
+                    <div class="metric-note">年增35.6%</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">12月10日股價</div>
+                    <div class="metric-value">−11.6%</div>
+                    <div class="metric-note">約數；非12月11日行情</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Q4 調整後毛利率</div>
+                    <div class="metric-value">41.5%</div>
+                    <div class="metric-note">去年同期43.4%</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Q4 調整後 EPS</div>
+                    <div class="metric-value">1.89美元</div>
+                    <div class="metric-note">去年0.91美元；不及預期</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">FY2027 營收指引</div>
+                    <div class="metric-value">84–88億美元</div>
+                    <div class="metric-note">公司預測，中間值86億美元</div>
+                </div>
+            </div>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel ">
+                <h3>網路需求真實，但獲利低於期待</h3>
+                <p>AI資料中心須用高速光網路連接設備、園區與地理區域，網路建設可能成為下一個瓶頸。Q4 GAAP EPS為1.47美元，調整後EPS為1.89美元。FY2027營收指引中間值較FY2026約增33%。
+                </p>
+                <p>路由與交換產品及較舊6500產品組合的存貨過剩、呆滯費用，使公司估計單季毛利率減少約3.4個百分點。股價下跌反映獲利與執行風險重新定價，但不能全歸因於公司，也不證明需求崩潰。</p>
+            </article>
+            <div class="card-grid grid md:grid-cols-2">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel ">
+                    <h3>全年現金流與資本支出</h3>
+                    <p class="chart-sub">FY2025 / FY2026；實際數據｜單位：億美元</p>
+                    <div class="chart-shell"><canvas id="cienaCash" role="img" aria-label="全年現金流與資本支出"></canvas></div>
+                    <div class="chart-values">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>指標</th>
+                                    <th>FY2025</th>
+                                    <th>FY2026</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th>營業現金流</th>
+                                    <td>8.06</td>
+                                    <td>9.44</td>
+                                </tr>
+                                <tr>
+                                    <th>設備等資本支出</th>
+                                    <td>1.41</td>
+                                    <td>2.6</td>
+                                </tr>
+                                <tr>
+                                    <th>簡化自由現金流</th>
+                                    <td>6.65</td>
+                                    <td>6.84</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel ">
+                    <h3>營收與現金流成長率</h3>
+                    <p class="chart-sub">FY2026 年增率；營業現金流為約數｜單位：%</p>
+                    <div class="chart-shell"><canvas id="cienaGrowth" role="img" aria-label="營收與現金流成長率"></canvas></div>
+                    <div class="chart-values">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>指標</th>
+                                    <th>營收</th>
+                                    <th>營業現金流</th>
+                                    <th>簡化自由現金流</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th>年增率</th>
+                                    <td>35.6</td>
+                                    <td>17</td>
+                                    <td>2.8</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel ">
+                <h3>自由現金流率下滑與存貨風險</h3>
+                <p>全年營業現金流約增17%，設備等資本支出由1.41億升至2.60億美元，簡化FCF僅增2.8%，FCF率由13.9%降至10.6%。擴產及營運資金投入可能為未來成長做準備，但不能把營收增幅直接套用於現金流。
+                </p>
+                <p>存貨減損雖屬當期非現金費用，仍代表過往投入未按原值實現。快速迭代使備料、缺貨與淘汰管理更重要。</p>
+                <div class="note ">簡化FCF＝營業現金流−購置設備等資本支出；未扣除供應商預付款等其他投資現金流。</div>
+            </article>
+            <div class="card-grid grid md:grid-cols-2">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel ">
+                    <h3>客戶集中與毛利敏感度</h3>
+                    <p>兩個大型客戶合計占Q4營收約42%、全年約38%。假設兩者同時較原計畫減少20%採購，且其他條件不變，單季營收影響約−8.4%。</p>
+                    <p>以FY2027指引中間值86億美元試算，毛利率每變動1個百分點，毛利相差約8,600萬美元（未扣營業費用與稅）。</p>
+                    <div class="note warning">兩項均屬假設性敏感度分析，非已發生的訂單變動或獲利。客戶身分未確認。</div>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel ">
+                    <h3>50億美元庫藏股：授權而非執行</h3>
+                    <p>公司宣布最高50億美元新庫藏股授權，約為最近已公布會計年度簡化FCF的7.3倍。授權不是已買回金額，也不代表一次性支出。</p>
+                    <p>執行速度、融資方式與買回價格比授權額更重要；未來兩至四季追蹤毛利率、存貨減損、客戶集中及收款改善。</p>
+                </article>
+            </div>
+        </section>
+        <section id="costco" class="report-section">
+            <h2 class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">四、Costco｜會員韌性與正常化獲利</h2>
+            <div class="metrics grid md:grid-cols-2 lg:grid-cols-3">
+                <div class="metric">
+                    <div class="metric-label">FY2027 Q1 淨銷售</div>
+                    <div class="metric-value">743.6億美元</div>
+                    <div class="metric-note">約數；年增12.7%</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Q1 總營收</div>
+                    <div class="metric-value">757.7億美元</div>
+                    <div class="metric-note">市場預期750.4億美元</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">同店銷售成長</div>
+                    <div class="metric-value">7.7%</div>
+                    <div class="metric-note">排除汽油價格及匯率</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">會員費收入</div>
+                    <div class="metric-value">14.12億美元</div>
+                    <div class="metric-note">去年13.29億；年增約6.2%</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Q1 報表 EPS</div>
+                    <div class="metric-value">5.66美元</div>
+                    <div class="metric-note">市場預期4.95美元</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Q1 簡化調整 EPS</div>
+                    <div class="metric-value">4.93美元</div>
+                    <div class="metric-note">報告自行調整；年增約13.6%</div>
+                </div>
+            </div>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel ">
+                <h3>會員制的經常性收入</h3>
+                <p>12月10日盤後公布FY2027 Q1財報，涵蓋截至11月22日的12週。低價商品、規模採購與會員制度吸引重視性價比的消費者；不依賴大幅提高商品毛利，而透過會員價值、購物頻率、續約率及規模維持循環。
+                </p>
+                <p>Costco也需投入新門市、物流及資訊系統，但需求較貼近日常生活，不像AI硬體主要仰賴少數企業大額資本支出。</p>
+            </article>
+            <div class="card-grid grid md:grid-cols-2">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel ">
+                    <h3>報表 EPS 與簡化調整 EPS</h3>
+                    <p class="chart-sub">兩期同季比較；調整值非公司正式非GAAP EPS｜單位：美元／股</p>
+                    <div class="chart-shell"><canvas id="costcoEps" role="img" aria-label="報表 EPS 與簡化調整 EPS"></canvas>
+                    </div>
+                    <div class="chart-values">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>指標</th>
+                                    <th>FY2026 Q1</th>
+                                    <th>FY2027 Q1</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th>報表 EPS</th>
+                                    <td>4.5</td>
+                                    <td>5.66</td>
+                                </tr>
+                                <tr>
+                                    <th>簡化調整 EPS</th>
+                                    <td>4.34</td>
+                                    <td>4.93</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel ">
+                    <h3>單季現金流與資本支出</h3>
+                    <p class="chart-sub">兩期同季比較；實際數據與簡化FCF｜單位：億美元</p>
+                    <div class="chart-shell"><canvas id="costcoCash" role="img" aria-label="單季現金流與資本支出"></canvas></div>
+                    <div class="chart-values">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>指標</th>
+                                    <th>FY2026 Q1</th>
+                                    <th>FY2027 Q1</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th>營業現金流</th>
+                                    <td>46.88</td>
+                                    <td>54.26</td>
+                                </tr>
+                                <tr>
+                                    <th>資本支出</th>
+                                    <td>15.26</td>
+                                    <td>21.8</td>
+                                </tr>
+                                <tr>
+                                    <th>簡化自由現金流</th>
+                                    <td>31.62</td>
+                                    <td>32.46</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+            <div class="card-grid grid md:grid-cols-2">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel ">
+                    <h3>0.73美元特定利益拆解</h3>
+                    <p>當季淨利25.14億美元。報表EPS 5.66美元中包括：員工股票薪酬相關稅務利益0.13美元、特別股息相關稅務利益0.34美元、扣除部分回饋會員後的關稅退款利益0.26美元。</p>
+                    <p>扣除合計0.73美元得4.93美元；去年同期4.50美元扣除0.16美元得4.34美元。報表年增25.8%，簡化調整後年增13.6%。</p>
+                    <div class="note ">此為報告自行比較獲利品質的簡化調整，不代表各利益永遠不會重現。管理層預計目前會計季度為最後收到相關關稅退款的季度，並計畫回饋部分利益。</div>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel ">
+                    <h3>現金流與估值的雙重考驗</h3>
+                    <p>簡化FCF為32.46億美元，去年31.62億，僅增加約2.7%；單季受季節性、營運資金與新店投入影響，不宜據此認定現金創造能力惡化。</p>
+                    <p>假設正常化EPS成長14%、本益比下降15%，不含股息的股價變動約為−3.1%（1.14 × 0.85 − 1）。</p>
+                    <div class="note warning">純假設示例，非Costco實際目標價。防禦性商業模式不等於防禦性股價。</div>
+                </article>
+            </div>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel ">
+                <h3>後續驗證</h3>
+                <p>短期觀察退款消退及消費需求；中期追蹤續約率、會員費收入、排除油價與匯率的同店銷售及新店資本回收；長期檢驗規模優勢是否轉為每股現金流。若會員成長與續約持續走弱，或長期犧牲獲利維持價格優勢，防禦性論點需修正。
+                </p>
+            </article>
+        </section>
+        <section id="scenarios" class="report-section">
+            <h2 class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">五、共同變數｜資本回報與三種情境</h2>
+            <div class="steps">
+                <div class="step"><strong>01 資金價格提高</strong>新專案須達到更高資本報酬門檻。</div>
+                <div class="step"><strong>02 訂單與收入時間差</strong>融資未落實可能延後晶片、網路及電力設備採購。</div>
+                <div class="step"><strong>03 估值分化</strong>即使營收增加，資本占用、利潤與收款仍會影響估值。</div>
+            </div>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel ">
+                <h3>同一利率衝擊，不同企業承受力</h3>
+                <p>區分以內部現金流投資的大型客戶、有長期融資的業者，以及高度依賴新增借款或股權融資的企業；合約保障、現金儲備與專案回收期間決定衝擊幅度。不可假定所有AI供應商皆高槓桿，亦不可假定所有資料中心專案將停工。
+                </p>
+            </article>
+            <div class="scenario-grid">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel ">
+                    <h3>基準情境</h3>
+                    <p>AI基礎建設持續成長，但資本市場要求更嚴格的回收紀律，優質與弱質成長逐步分化。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel optimistic">
+                    <h3>樂觀情境</h3>
+                    <p>核心通膨下行、信用利差收斂；輝達合規方案順利實施、Ciena毛利回升、Costco正常化獲利持續成長。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel pessimistic">
+                    <h3>悲觀情境</h3>
+                    <p>信用利差擴大、部分AI專案延遲、設備供應商營運資金壓力加重、家庭實質購買力走弱，高估值企業面臨獲利下修及估值壓縮。</p>
+                </article>
+            </div>
+            <div class="note ">以上為未來一年分析情境，不是確定預測，報告未設定情境機率。</div>
+        </section>
+        <section id="strategy" class="report-section">
+            <h2 class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">六、投資策略｜驗證每股價值</h2>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel ">
+                <h3>一年至兩年的研究順序</h3>
+                <p>下跌不是自動買進訊號，超預期也不是追價理由。先檢視商業模式和新增資本報酬，再比較正常化獲利、自由現金流率及估值安全邊際。</p>
+                <div class="note ">報告未取得三家公司同時點的完整可比估值與盤前成交資料，故不提供目標價或買賣點，亦不將盤前資料當作收盤行情。</div>
+            </article>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel ">
+                <h3>可搜尋的研究追蹤清單</h3>
+                <div class="search-row"><label for="search" class="font-semibold">搜尋指標</label><input id="search"
+                        type="search" placeholder="輸入 NVDA、毛利率、現金流…" autocomplete="off"><button id="clear-search"
+                        type="button">清除</button></div>
+                <p id="result-count" class="muted" role="status"></p>
+                <div class="table-scroll" tabindex="0" aria-label="投資追蹤表，可水平捲動">
+                    <table class="tracking-table">
+                        <thead>
+                            <tr>
+                                <th>企業／範圍</th>
+                                <th>觀察期間</th>
+                                <th>追蹤指標</th>
+                                <th>驗證重點</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body"></tbody>
+                    </table>
+                </div><noscript>
+                    <p>請啟用 JavaScript 使用清單搜尋功能；各公司追蹤指標亦見前述章節。</p>
+                </noscript>
+            </article>
+        </section>
+        <section id="conclusion" class="report-section">
+            <h2 class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">結語｜市場購買的是成長創造的剩餘價值</h2>
+            <div class="card-grid grid md:grid-cols-2">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel ">
+                    <h3>三個不同提醒</h3>
+                    <p>輝達：技術領先可能伴隨新的監管與資本責任。Ciena：強勁需求不一定立即轉為現金。Costco：穩健模式仍需辨識一次性收益及價格風險。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 panel ">
+                    <h3>以現金流評估獲利品質</h3>
+                    <p>在資金不再便宜的環境中，長期研究的關鍵不是營收能否增加，而是投入多少資本、承擔多少風險，以及多少可持續現金真正歸屬每一股股權。</p>
+                </article>
+            </div>
+            <div class="closing">從營收成長，走向資本報酬、正常化獲利與可持續的每股現金流。</div>
+        </section>
+    </main>
+    <footer class="footer bg-stone-800 text-stone-300 mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 巴菲特AI價值投資-成長的代價與現金流考驗。僅供參考，不構成投資建議。</p>
+            <p class="text-xs mt-1">資料來源：基於網路中輝達、Ciena、Costco及美國總體經濟相關公開資料 (2026年12月11日)。</p>
+        </div>
+    </footer>
+    <script>const productData = [["NVDA 輝達", "短期", "監管進度、適用客戶、付款及合約", "未核准、條款待釐清；不視為全面租賃化"], ["NVDA 輝達", "未來兩至四季", "設備資產、資本支出、應收款、營業現金流／營收", "資產占用攀升、回收拉長且監管風險未降"], ["NVDA 輝達", "中長期", "自由現金流、投入資本報酬率", "新增合規模式是否稀釋回報"], ["CIEN Ciena", "未來兩至四季", "調整後毛利率、存貨減損", "Q4 41.5%能否回升；是否再有減損"], ["CIEN Ciena", "未來兩至四季", "客戶集中、訂單與收款、FCF率", "兩大客戶Q4占42%；全年FCF率10.6%"], ["CIEN Ciena", "持續", "庫藏股執行速度、融資方式、價格", "50億美元為授權上限，不是執行金額"], ["COST Costco", "短期", "關稅退款消退後財報、消費需求", "檢驗正常化獲利能否維持"], ["COST Costco", "中期", "會員續約率、會員費、調整後同店銷售、新店回收", "會員費年增約6.2%；同店銷售成長7.7%"], ["COST Costco", "長期", "每股現金流、會員成長及續約", "會員走弱或長期犧牲獲利維持價格優勢"], ["跨市場", "持續", "美國公債殖利率、投資級及高收益債利差", "股價反彈而信用惡化，不足以確認融資風險解除"], ["跨市場", "下一批財報", "雲端與半導體資本支出、融資進度、現金流指引", "信用回穩、交付及收款改善才較支持基本面復甦"]];
+        const chartConfigs = { "cienaCash": { "data": { "labels": ["FY2025", "FY2026"], "datasets": [{ "label": "營業現金流", "data": [8.06, 9.44], "backgroundColor": "#0284c7", "borderRadius": 5, "maxBarThickness": 55 }, { "label": "設備等資本支出", "data": [1.41, 2.6], "backgroundColor": "#d97706", "borderRadius": 5, "maxBarThickness": 55 }, { "label": "簡化自由現金流", "data": [6.65, 6.84], "backgroundColor": "#0f766e", "borderRadius": 5, "maxBarThickness": 55 }] }, "unit": "億美元" }, "cienaGrowth": { "data": { "labels": ["營收", "營業現金流", "簡化自由現金流"], "datasets": [{ "label": "年增率", "data": [35.6, 17, 2.8], "backgroundColor": "#0284c7", "borderRadius": 5, "maxBarThickness": 55 }] }, "unit": "%" }, "costcoEps": { "data": { "labels": ["FY2026 Q1", "FY2027 Q1"], "datasets": [{ "label": "報表 EPS", "data": [4.5, 5.66], "backgroundColor": "#0284c7", "borderRadius": 5, "maxBarThickness": 55 }, { "label": "簡化調整 EPS", "data": [4.34, 4.93], "backgroundColor": "#0f766e", "borderRadius": 5, "maxBarThickness": 55 }] }, "unit": "美元／股" }, "costcoCash": { "data": { "labels": ["FY2026 Q1", "FY2027 Q1"], "datasets": [{ "label": "營業現金流", "data": [46.88, 54.26], "backgroundColor": "#0284c7", "borderRadius": 5, "maxBarThickness": 55 }, { "label": "資本支出", "data": [15.26, 21.8], "backgroundColor": "#d97706", "borderRadius": 5, "maxBarThickness": 55 }, { "label": "簡化自由現金流", "data": [31.62, 32.46], "backgroundColor": "#0f766e", "borderRadius": 5, "maxBarThickness": 55 }] }, "unit": "億美元" } };
+        const menuButton = document.getElementById('menu-toggle'), mobileNav = document.getElementById('mobile-nav'); function setMenu(open) { mobileNav.hidden = !open; menuButton.setAttribute('aria-expanded', String(open)); menuButton.setAttribute('aria-label', open ? '關閉章節選單' : '開啟章節選單'); } menuButton.addEventListener('click', () => setMenu(mobileNav.hidden)); mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false))); document.addEventListener('keydown', e => { if (e.key === 'Escape' && !mobileNav.hidden) { setMenu(false); menuButton.focus(); } }); window.matchMedia('(min-width:901px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+        const sections = [...document.querySelectorAll('.report-section')], links = [...document.querySelectorAll('.nav-link')]; function activate(id) { links.forEach(a => { const active = a.getAttribute('href') === '#' + id; a.classList.toggle('active-nav-link', active); a.classList.toggle('inactive-nav-link', !active); if (active) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); }); } function updateNav() { let id = ''; for (const s of sections) { if (s.getBoundingClientRect().top <= 150) id = s.id; else break; } if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8) id = sections.at(-1).id; activate(id); } const observer = new IntersectionObserver(updateNav, { rootMargin: '-110px 0px -55% 0px', threshold: 0 }); sections.forEach(s => observer.observe(s)); let scrollPending = false; window.addEventListener('scroll', () => { if (!scrollPending) { scrollPending = true; requestAnimationFrame(() => { updateNav(); scrollPending = false; }); } }, { passive: true }); updateNav();
+        const search = document.getElementById('search'), body = document.getElementById('table-body'), count = document.getElementById('result-count'); function renderTable() { const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean); const matches = productData.filter(r => terms.every(t => r.join(' ').toLowerCase().includes(t))); body.replaceChildren(); matches.forEach(r => { const tr = document.createElement('tr'); r.forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.append(td); }); body.append(tr); }); if (!matches.length) { const tr = document.createElement('tr'), td = document.createElement('td'); td.colSpan = 4; td.textContent = '沒有符合的指標，請調整搜尋關鍵字。'; tr.append(td); body.append(tr); } count.textContent = `顯示 ${matches.length}／${productData.length} 筆追蹤指標`; } search.addEventListener('input', renderTable); document.getElementById('clear-search').addEventListener('click', () => { search.value = ''; renderTable(); search.focus(); }); renderTable();
+        for (const [id, cfg] of Object.entries(chartConfigs)) { const canvas = document.getElementById(id); if (typeof Chart === 'undefined') { canvas.parentElement.classList.add('no-chart'); continue; } try { new Chart(canvas, { type: 'bar', data: cfg.data, options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }, tooltip: { callbacks: { label: c => `${c.dataset.label}：${c.parsed.y} ${cfg.unit}` } } }, scales: { x: { grid: { display: false }, ticks: { font: { size: 11 }, maxRotation: 0, autoSkip: false } }, y: { beginAtZero: true, title: { display: true, text: cfg.unit }, grid: { color: '#e2e8f0' } } } } }); } catch (e) { canvas.parentElement.classList.add('no-chart'); console.warn('Chart unavailable', id, e); } }
+    </script>
+</body>
+
+</html>
