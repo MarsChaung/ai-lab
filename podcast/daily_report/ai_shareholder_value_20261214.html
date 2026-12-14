@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>巴菲特AI價值投資-AI榮景與股東價值</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px
+        }
+
+        body {
+            margin: 0;
+            background: #f4f6f8;
+            color: #263746;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Noto Sans CJK TC", sans-serif;
+            line-height: 1.75;
+            font-size: 16px
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin: 0
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        button,
+        input {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible {
+            outline: 3px solid #38bdf8;
+            outline-offset: 3px
+        }
+
+        [hidden] {
+            display: none !important
+        }
+
+        .wrap,
+        .max-w-7xl {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding-left: 24px;
+            padding-right: 24px
+        }
+
+        .site-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: #fff;
+            border-bottom: 1px solid #dbe4eb;
+            box-shadow: 0 2px 12px #0f172a08
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px;
+            min-height: 68px
+        }
+
+        .brand {
+            font-weight: 800;
+            font-size: 17px;
+            color: #0c3853;
+            white-space: nowrap
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px
+        }
+
+        .nav-link {
+            font-size: 14px;
+            white-space: nowrap;
+            font-weight: 600;
+            padding: 9px 10px;
+            border-radius: 6px
+        }
+
+        .inactive-nav-link {
+            color: #526371
+        }
+
+        .active-nav-link {
+            color: #075985;
+            background: #e0f2fe
+        }
+
+        .nav-link:hover {
+            background: #edf6fb;
+            color: #075985
+        }
+
+        .menu-toggle {
+            display: none;
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 8px 12px;
+            color: #0c3853
+        }
+
+        .mobile-nav {
+            padding: 0 24px 12px
+        }
+
+        .mobile-nav a {
+            display: block
+        }
+
+        .hero-mesh {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            background: radial-gradient(circle at 76% 16%, rgba(14, 165, 233, .25), transparent 35%), radial-gradient(circle at 5% 85%, rgba(56, 189, 248, .19), transparent 40%), linear-gradient(130deg, #0c253a, #0f3852 53%, #075985);
+        }
+
+        .hero-mesh::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        .hero-mesh>.hero-content {
+            position: relative;
+            z-index: 1
+        }
+
+        .hero-content {
+            padding-top: 56px;
+            padding-bottom: 52px;
+            color: white
+        }
+
+        .hero-content h1 {
+            font-size: clamp(32px, 4.5vw, 52px);
+            line-height: 1.2;
+            font-weight: 850;
+            letter-spacing: -.03em;
+            max-width: 1150px;
+            text-wrap: balance
+        }
+
+        .hero-content>p {
+            margin-top: 18px;
+            max-width: 910px;
+            font-size: 18px;
+            color: #e0f2fe;
+            line-height: 1.8
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 27px;
+            max-width: 1000px
+        }
+
+        .hero-stat {
+            padding: 15px 18px;
+            background: rgba(255, 255, 255, .09);
+            border: 1px solid rgba(255, 255, 255, .19);
+            border-radius: 10px
+        }
+
+        .hero-stat span,
+        .hero-stat small {
+            display: block;
+            color: #d5e9f5;
+            font-size: 13px
+        }
+
+        .hero-stat strong {
+            display: block;
+            font-size: clamp(23px, 3vw, 32px);
+            font-variant-numeric: tabular-nums;
+            line-height: 1.45
+        }
+
+        .report-main {
+            padding-top: 28px;
+            padding-bottom: 20px
+        }
+
+        .report-meta {
+            color: #516477;
+            font-size: 14px;
+            border-left: 3px solid #0ea5e9;
+            padding: 6px 14px;
+            margin: 0 0 30px;
+            background: #eef5f9
+        }
+
+        .report-section {
+            scroll-margin-top: 0;
+            margin-bottom: 42px
+        }
+
+        .report-section h2 {
+            font-weight: 800;
+            font-size: clamp(23px, 2.6vw, 30px);
+            line-height: 1.45;
+            color: #292524;
+            border-bottom: 2px solid #0ea5e9;
+            padding-bottom: 10px;
+            margin-bottom: 20px
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #e0e7ed;
+            border-radius: 10px;
+            box-shadow: 0 4px 16px #0f172a08;
+            padding: 24px;
+            margin-bottom: 18px;
+            min-width: 0;
+            overflow-wrap: anywhere
+        }
+
+        .card h3 {
+            font-size: 19px;
+            font-weight: 750;
+            color: #0c3853;
+            line-height: 1.5;
+            margin-bottom: 12px
+        }
+
+        .card p+p {
+            margin-top: 10px
+        }
+
+        .card p {
+            line-height: 1.75
+        }
+
+        .card>p:not(:first-child) {
+            margin-top: 9px
+        }
+
+        .layout-grid {
+            display: grid;
+            gap: 18px;
+            align-items: stretch
+        }
+
+        .layout-grid.two {
+            grid-template-columns: repeat(2, minmax(0, 1fr))
+        }
+
+        .layout-grid.three {
+            grid-template-columns: repeat(3, minmax(0, 1fr))
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+            gap: 12px;
+            margin: 12px 0 16px
+        }
+
+        .metric {
+            background: #f5f8fa;
+            border: 1px solid #e1e8ed;
+            border-radius: 8px;
+            padding: 14px;
+            min-width: 0
+        }
+
+        .metric span,
+        .metric small {
+            display: block;
+            font-size: 13px;
+            color: #536779;
+            line-height: 1.5
+        }
+
+        .metric strong {
+            display: block;
+            font-size: clamp(20px, 2.1vw, 27px);
+            font-variant-numeric: tabular-nums;
+            color: #075985;
+            line-height: 1.4;
+            font-weight: 800;
+            margin: 5px 0
+        }
+
+        .mini {
+            padding: 15px;
+            background: #f1f7fa;
+            border-radius: 8px;
+            border: 1px solid #e0eaf1
+        }
+
+        .mini b {
+            color: #0c4a6e
+        }
+
+        .mini p {
+            font-size: 15px;
+            margin-top: 5px
+        }
+
+        .card>.layout-grid {
+            margin: 14px 0
+        }
+
+        .warning {
+            border-left: 4px solid #b45350;
+            background: #fffaf8
+        }
+
+        .guidance {
+            border-left: 4px solid #0284c7;
+            background: #fafdff
+        }
+
+        .estimate {
+            border-left: 4px solid #8b5e24;
+            background: #fffdf7
+        }
+
+        .positive {
+            border-left: 4px solid #0f766e;
+            background: #f7fdfb
+        }
+
+        .signal {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: #fff;
+            border: 1px solid #eadfd8;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 12px 0
+        }
+
+        .signal strong {
+            font-size: clamp(28px, 3.5vw, 42px);
+            color: #9a3412;
+            white-space: nowrap
+        }
+
+        .signal p {
+            margin: 4px 0;
+            font-size: 15px
+        }
+
+        .detail-list {
+            padding-left: 21px;
+            list-style: disc;
+            margin: 10px 0 0
+        }
+
+        .detail-list li {
+            padding: 3px 0
+        }
+
+        .chain {
+            display: flex;
+            gap: 10px;
+            align-items: stretch;
+            flex-wrap: wrap;
+            margin: 14px 0
+        }
+
+        .chain span {
+            flex: 1 1 135px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 13px;
+            border: 1px solid #cde1ec;
+            background: #f0f7fc;
+            border-radius: 8px;
+            font-weight: 650;
+            color: #134e70
+        }
+
+        .chain i {
+            align-self: center;
+            color: #0284c7;
+            font-style: normal;
+            font-weight: bold
+        }
+
+        .muted {
+            font-size: 13px;
+            color: #536779
+        }
+
+        .chart-shell {
+            position: relative;
+            height: 260px;
+            min-width: 0;
+            margin: 15px 0 6px
+        }
+
+        .chart-fallback {
+            padding: 16px 0 5px
+        }
+
+        .fallback-row {
+            display: grid;
+            grid-template-columns: minmax(95px, 1fr) minmax(50px, 1.4fr) minmax(64px, auto);
+            gap: 10px;
+            align-items: center;
+            margin: 13px 0;
+            font-size: 13px
+        }
+
+        .fallback-row b {
+            font-variant-numeric: tabular-nums;
+            text-align: right;
+            white-space: nowrap
+        }
+
+        .bar-track {
+            background: #e8eef2;
+            border-radius: 4px;
+            overflow: hidden;
+            height: 16px
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 3px
+        }
+
+        .sensitivity {
+            margin-top: 18px;
+            background: #fff;
+            border: 1px solid #e6ded0;
+            padding: 15px;
+            border-radius: 8px
+        }
+
+        .sensitivity input {
+            width: 100%;
+            accent-color: #0284c7;
+            display: block;
+            margin: 12px 0 0
+        }
+
+        .range-label {
+            display: flex;
+            justify-content: space-between;
+            color: #536779;
+            font-size: 13px
+        }
+
+        .sensitivity output,
+        .sensitivity strong {
+            color: #075985;
+            font-weight: 800
+        }
+
+        .table-scroll {
+            overflow: auto;
+            max-height: 430px;
+            border: 1px solid #dce5eb;
+            border-radius: 8px;
+            margin: 12px 0 6px
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            text-align: left;
+            font-size: 14px;
+            min-width: 640px
+        }
+
+        #compareTable {
+            min-width: 1100px
+        }
+
+        th,
+        td {
+            padding: 12px 13px;
+            vertical-align: top;
+            border-bottom: 1px solid #e4ebf0
+        }
+
+        th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: #eaf2f8;
+            color: #123e57;
+            font-weight: 750;
+            white-space: nowrap
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f7fafc
+        }
+
+        tbody tr:last-child td {
+            border-bottom: 0
+        }
+
+        td:first-child {
+            font-weight: 700;
+            color: #075985
+        }
+
+        .search-row {
+            display: flex;
+            gap: 10px;
+            margin: 8px 0
+        }
+
+        .search-row input {
+            flex: 1;
+            min-width: 0;
+            padding: 10px 12px;
+            border: 1px solid #bccdda;
+            border-radius: 8px;
+            background: white
+        }
+
+        .search-row button {
+            padding: 8px 16px;
+            background: #edf5fa;
+            border: 1px solid #c7dbe7;
+            color: #075985;
+            border-radius: 8px
+        }
+
+        label {
+            font-weight: 650
+        }
+
+        blockquote {
+            margin: 19px 0;
+            padding: 17px 20px;
+            background: #edf6fc;
+            border-left: 4px solid #0284c7;
+            color: #0c4a6e;
+            font-size: 18px;
+            font-weight: 700
+        }
+
+        .site-footer {
+            background: #292524;
+            color: #d6d3d1;
+            padding: 32px 0;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 24px
+        }
+
+        .site-footer .text-xs {
+            font-size: 12px;
+            margin-top: 4px
+        }
+
+        .skip {
+            position: absolute;
+            top: -100px;
+            left: 12px;
+            background: white;
+            color: #075985;
+            padding: 12px;
+            z-index: 99
+        }
+
+        .skip:focus {
+            top: 6px
+        }
+
+        @media(max-width:1000px) {
+            .nav-links {
+                display: none
+            }
+
+            .menu-toggle {
+                display: block
+            }
+
+            .layout-grid.three {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+        }
+
+        @media(min-width:1001px) {
+            .mobile-nav {
+                display: none !important
+            }
+        }
+
+        @media(max-width:640px) {
+
+            .wrap,
+            .max-w-7xl {
+                padding-left: 16px;
+                padding-right: 16px
+            }
+
+            .nav-inner {
+                min-height: 60px;
+                gap: 8px
+            }
+
+            .brand {
+                font-size: 15px
+            }
+
+            .hero-content {
+                padding-top: 32px;
+                padding-bottom: 32px
+            }
+
+            .hero-content h1 {
+                font-size: 32px
+            }
+
+            .hero-content>p {
+                font-size: 16px
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+                gap: 8px;
+                margin-top: 20px
+            }
+
+            .hero-stat {
+                padding: 10px 13px
+            }
+
+            .hero-stat strong {
+                font-size: 25px
+            }
+
+            .layout-grid.two,
+            .layout-grid.three {
+                grid-template-columns: 1fr;
+                gap: 0
+            }
+
+            .card {
+                padding: 16px
+            }
+
+            .card>.layout-grid {
+                gap: 10px
+            }
+
+            .metric-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px
+            }
+
+            .metric {
+                padding: 11px
+            }
+
+            .metric strong {
+                font-size: 21px
+            }
+
+            .chart-shell {
+                height: 255px
+            }
+
+            .signal {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 5px
+            }
+
+            .chain {
+                flex-direction: column;
+                gap: 5px
+            }
+
+            .chain span {
+                flex: auto
+            }
+
+            .chain i {
+                transform: rotate(90deg)
+            }
+
+            .report-section {
+                margin-bottom: 30px
+            }
+
+            .report-section h2 {
+                font-size: 23px
+            }
+
+            .fallback-row {
+                gap: 6px;
+                font-size: 12px;
+                grid-template-columns: minmax(80px, 1fr) minmax(35px, 1fr) auto
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+        }
+    </style>
+</head>
+
+<body><a class="skip" href="#overview">跳至報告內容</a>
+    <header class="site-nav sticky top-0 z-50">
+        <div class="wrap nav-inner"><span class="brand">巴菲特AI價值投資</span>
+            <nav class="nav-links" aria-label="章節導航"><a class="nav-link inactive-nav-link" href="#overview">核心觀點</a><a
+                    class="nav-link inactive-nav-link" href="#oracle">Oracle</a><a class="nav-link inactive-nav-link"
+                    href="#micron">美光科技</a><a class="nav-link inactive-nav-link" href="#accenture">埃森哲</a><a
+                    class="nav-link inactive-nav-link" href="#comparison">跨公司比較</a><a class="nav-link inactive-nav-link"
+                    href="#scenarios">投資情境</a><a class="nav-link inactive-nav-link" href="#conclusion">結論</a></nav>
+            <button class="menu-toggle" id="menuButton" aria-controls="mobileMenu" aria-expanded="false"
+                aria-label="開啟章節選單"><span aria-hidden="true">☰</span> 選單</button>
+        </div>
+        <nav class="mobile-nav" id="mobileMenu" aria-label="手機章節導航" hidden><a class="nav-link inactive-nav-link"
+                href="#overview">核心觀點</a><a class="nav-link inactive-nav-link" href="#oracle">Oracle</a><a
+                class="nav-link inactive-nav-link" href="#micron">美光科技</a><a class="nav-link inactive-nav-link"
+                href="#accenture">埃森哲</a><a class="nav-link inactive-nav-link" href="#comparison">跨公司比較</a><a
+                class="nav-link inactive-nav-link" href="#scenarios">投資情境</a><a class="nav-link inactive-nav-link"
+                href="#conclusion">結論</a></nav>
+    </header>
+    <section class="hero-mesh text-white" aria-labelledby="hero-heading">
+        <div class="hero-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 id="hero-heading">AI榮景的下一道考題：誰能真正創造股東價值？</h1>
+            <p>從Oracle算力建設、美光科技記憶體供應，到埃森哲企業應用，本週三份財報將檢驗AI需求能否轉化為可持續的現金流。投資焦點正從技術成長轉向定價權、資本回收與每股價值。</p>
+            <div class="hero-stats">
+                <div class="hero-stat"><span>Oracle｜FY2027 Q1</span><strong>6,640億美元</strong><small>剩餘履約義務（非現金）</small>
+                </div>
+                <div class="hero-stat"><span>美光｜FY2026 Q4</span><strong>87.0%</strong><small>調整後毛利率</small></div>
+                <div class="hero-stat"><span>埃森哲｜FY2026全年</span><strong>116億美元</strong><small>自由現金流</small></div>
+            </div>
+        </div>
+    </section>
+    <main class="wrap report-main">
+        <div class="report-meta">美股投資深度報告｜2026年12月14日・資料截點：美東09:23／台灣22:23・三家公司本週財報於截點均尚未公布。</div>
+        <section id="overview" class="report-section" aria-labelledby="overview-heading">
+            <h2 id="overview-heading" class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">
+                一、AI產業進入經濟效益驗證期</h2>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>本週主導變數：終端付費需求能否支撐現金流</h3>
+                <p>AI投資已從算力不足與技術競賽，進入資本支出、融資成本與商業化回收的驗證階段。模型使用量、營收成長與支付算力費用的能力不一定同步；若應用收入增長慢於建設資金需求，可能出現局部融資或產能利用率問題。
+                </p>
+                <div class="layout-grid three">
+                    <div class="mini"><b>ORCL｜算力建設</b>
+                        <p>合約能否變成可計費服務、收款與合理資本報酬？</p>
+                    </div>
+                    <div class="mini"><b>MU｜記憶體供應</b>
+                        <p>極高毛利是否來自可持續的供需優勢？</p>
+                    </div>
+                    <div class="mini"><b>ACN｜企業應用</b>
+                        <p>企業導入AI能否形成新增付費需求與利潤？</p>
+                    </div>
+                </div>
+            </article>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card warning">
+                <h3>OpenAI：42%是內部目標差距，不是營收年減</h3>
+                <div class="signal"><strong>42%</strong>
+                    <div><b>媒體轉述的企業產品進度差距</b>
+                        <p>11月多項業務進度據報落後第四季營收目標；企業產品相對內部目標差距達42%。</p>
+                    </div>
+                </div>
+                <p>消息源於上週五美股收盤後披露的內部資料，並非經審計財報；不同媒體轉述同一資料，不構成多份獨立證據。沒有合約與實際付款資料，不能推斷違約，也不能等比例映射至Oracle或美光收入。</p>
+            </article>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>本週財報時程（依原報告）</h3>
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>公司／財季</th>
+                                <th>美東發布</th>
+                                <th>電話會議（台灣）</th>
+                                <th>報告截點狀態</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Oracle／FY2027 Q2</td>
+                                <td>12/14 盤後</td>
+                                <td>12/15 06:00</td>
+                                <td>尚未公布</td>
+                            </tr>
+                            <tr>
+                                <td>埃森哲／FY2027 Q1</td>
+                                <td>12/17 盤前</td>
+                                <td>12/17 21:00</td>
+                                <td>尚未公布</td>
+                            </tr>
+                            <tr>
+                                <td>美光／FY2027 Q1</td>
+                                <td>12/17 盤後</td>
+                                <td>12/18 05:30</td>
+                                <td>尚未公布</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>資料截點：美東 2026/12/14 09:23（台灣 22:23）；不含當日開盤後行情與尚未公布財報。</p>
+            </article>
+        </section>
+        <section id="oracle" class="report-section" aria-labelledby="oracle-heading">
+            <h2 id="oracle-heading" class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">
+                二、Oracle｜龐大合約與現金回收</h2>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>FY2027 Q1 已公布實績（9月10日）</h3>
+                <div class="metric-grid">
+                    <div class="metric"><span>總營收</span><strong>193億美元</strong><small>年增30%</small></div>
+                    <div class="metric"><span>雲端收入</span><strong>116億美元</strong><small>年增62%</small></div>
+                    <div class="metric"><span>IaaS 收入</span><strong>74億美元</strong><small>年增121%</small></div>
+                    <div class="metric"><span>雲端應用收入</span><strong>42億美元</strong><small>年增10%</small></div>
+                    <div class="metric"><span>剩餘履約義務 RPO</span><strong>6,640億美元</strong><small>尚待履行合約收入義務</small></div>
+                    <div class="metric"><span>ATM普通股募資</span><strong>200億美元</strong><small>已完成；未扣佣金</small></div>
+                </div>
+                <p>由資料庫及企業應用轉向結合重資產資料中心與長期服務合約的模式。RPO不等於現金，也不是下季必然認列的營收。</p>
+            </article>
+            <div class="layout-grid two">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                    <h3>營收年增率</h3>
+                    <p class="muted">FY2027 Q1 已公布；各營收項目年增率（%）。</p>
+                    <div class="chart-shell" hidden><canvas id="orclGrowth" role="img" aria-label="營收年增率"></canvas>
+                    </div>
+                    <div class="chart-fallback" id="orclGrowth-fallback" aria-label="營收年增率 數據條">
+                        <div class="fallback-row"><span>總營收</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:23.0%;background:#0284c7"></div>
+                            </div><b>30%</b>
+                        </div>
+                        <div class="fallback-row"><span>雲端收入</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:47.4%;background:#0f766e"></div>
+                            </div><b>62%</b>
+                        </div>
+                        <div class="fallback-row"><span>IaaS</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:92.6%;background:#0284c7"></div>
+                            </div><b>121%</b>
+                        </div>
+                        <div class="fallback-row"><span>雲端應用</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:7.7%;background:#94a3b8"></div>
+                            </div><b>10%</b>
+                        </div>
+                    </div>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                    <h3>現金流與資本支出</h3>
+                    <p class="muted">FY2027 Q1，億美元；資本支出為依約數推算，非Q2數字。離線備援長條以絕對值呈現，正負以標示為準。</p>
+                    <div class="chart-shell" hidden><canvas id="orclCash" role="img" aria-label="現金流與資本支出"></canvas>
+                    </div>
+                    <div class="chart-fallback" id="orclCash-fallback" aria-label="現金流與資本支出 數據條">
+                        <div class="fallback-row"><span>營業現金流</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:76.1%;background:#0f766e"></div>
+                            </div><b>230億美元</b>
+                        </div>
+                        <div class="fallback-row"><span>資本支出（推算）</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:92.6%;background:#94a3b8"></div>
+                            </div><b>280億美元</b>
+                        </div>
+                        <div class="fallback-row"><span>自由現金流</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:16.5%;background:#b45350"></div>
+                            </div><b>-50億美元</b>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>從合約到現金的經濟鏈條</h3>
+                <div class="chain">
+                    <span>土地、電力、設備與融資</span><i>→</i><span>資料中心建設與驗收</span><i>→</i><span>提供可計費服務</span><i>→</i><span>依契約收款</span>
+                </div>
+                <p>建設延期、利息成本、客戶信用、付款及合約調整皆可能拉長回收期；即使履約，超出預期的投入也可能壓低股東報酬。增資可補足資金，但企業規模不代表每股價值同步成長。</p>
+            </article>
+            <div class="layout-grid two">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card guidance">
+                    <h3>FY2027 Q2 公司指引｜未公布</h3>
+                    <div class="metric-grid">
+                        <div class="metric"><span>總營收年增</span><strong>30–34%</strong><small>公司指引</small></div>
+                        <div class="metric"><span>雲端營收年增</span><strong>65–71%</strong><small>美元計價</small></div>
+                        <div class="metric"><span>調整後 EPS</span><strong>$1.85–1.93</strong><small>美元／股</small></div>
+                    </div>
+                    <p>FY2027 全年目標：營收至少900億美元、調整後EPS 8.10美元。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card estimate">
+                    <h3>FY2027 Q2 市場預估｜非實績</h3>
+                    <div class="metric-grid">
+                        <div class="metric"><span>營收</span><strong>約213億美元</strong><small>盤前分析師預估</small></div>
+                        <div class="metric"><span>調整後 EPS</span><strong>約$1.89</strong><small>美元／股</small></div>
+                        <div class="metric"><span>資本支出</span><strong>約197億美元</strong><small>盤前分析師預估</small></div>
+                    </div>
+                    <p>若營收超預期但資金需求上修，估值仍可能下降；反之收款品質改善與資金需求受控可能降低風險溢酬。</p>
+                </article>
+            </div>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>財報驗證與投資判斷</h3>
+                <ul class="detail-list">
+                    <li><b>短期：</b>雲端營收及合約轉換速度、營業現金流與資本支出、預收款或營運資金時間差、信用及債務成本。</li>
+                    <li><b>中期：</b>2027年已承諾運算容量能否按時投運，建設進度及融資計畫是否清楚。</li>
+                    <li><b>長期：</b>增量ROIC能否高於資本成本，正常化自由現金流及每股現金流是否改善。</li>
+                    <li><b>論點失效訊號：</b>投運與收款長期落後、現金缺口擴大且反覆依賴增資。</li>
+                </ul>
+            </article>
+        </section>
+        <section id="micron" class="report-section" aria-labelledby="micron-heading">
+            <h2 id="micron-heading" class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">
+                三、美光科技｜超高毛利能否延續</h2>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>FY2026 Q4 已公布實績（9月30日）</h3>
+                <div class="metric-grid">
+                    <div class="metric"><span>單季營收</span><strong>542.29億美元</strong><small>去年同期113.15億；約年增379%</small>
+                    </div>
+                    <div class="metric"><span>調整後毛利率</span><strong>87.0%</strong><small>GAAP 86.8%</small></div>
+                    <div class="metric"><span>調整後 EPS</span><strong>$33.42</strong><small>美元／股</small></div>
+                    <div class="metric"><span>營業現金流</span><strong>439.7億美元</strong><small>已公布</small></div>
+                    <div class="metric"><span>淨資本支出</span><strong>107.7億美元</strong><small>公司定義</small></div>
+                    <div class="metric"><span>調整後自由現金流</span><strong>332億美元</strong><small>已公布</small></div>
+                </div>
+                <p>FY2026 全年營收1,331.88億美元、調整後自由現金流623.1億美元。AI伺服器帶動HBM、DRAM及高速儲存需求，但整體獲利亦受非HBM產品價格、產品組合與全產業供應影響。</p>
+            </article>
+            <div class="layout-grid two">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                    <h3>單季營收年對年比較</h3>
+                    <p class="muted">已公布；億美元。</p>
+                    <div class="chart-shell" hidden><canvas id="muRevenue" role="img" aria-label="單季營收年對年比較"></canvas>
+                    </div>
+                    <div class="chart-fallback" id="muRevenue-fallback" aria-label="單季營收年對年比較 數據條">
+                        <div class="fallback-row"><span>FY2025 Q4</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:19.3%;background:#94a3b8"></div>
+                            </div><b>113.15億美元</b>
+                        </div>
+                        <div class="fallback-row"><span>FY2026 Q4</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:92.6%;background:#0284c7"></div>
+                            </div><b>542.29億美元</b>
+                        </div>
+                    </div>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                    <h3>調整後毛利率年對年比較</h3>
+                    <p class="muted">已公布；不是對未來毛利率的預測。</p>
+                    <div class="chart-shell" hidden><canvas id="muMargin" role="img" aria-label="調整後毛利率年對年比較"></canvas>
+                    </div>
+                    <div class="chart-fallback" id="muMargin-fallback" aria-label="調整後毛利率年對年比較 數據條">
+                        <div class="fallback-row"><span>FY2025 Q4</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:48.6%;background:#94a3b8"></div>
+                            </div><b>45.7%</b>
+                        </div>
+                        <div class="fallback-row"><span>FY2026 Q4</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:92.6%;background:#0f766e"></div>
+                            </div><b>87%</b>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card estimate">
+                <h3>毛利敏感度試算｜非預測</h3>
+                <p>假設FY2027 Q1 營收固定在公司指引中值615億美元，僅變動毛利率。實際景氣反轉時，營收也可能下降。</p>
+                <div class="metric-grid">
+                    <div class="metric"><span>毛利率86.25%</span><strong>530.44億美元</strong><small>推算季度毛利</small></div>
+                    <div class="metric"><span>毛利率70%</span><strong>430.5億美元</strong><small>假設情境季度毛利</small></div>
+                    <div class="metric"><span>毛利差額</span><strong>99.94億美元</strong><small>簡化情境減少額</small></div>
+                </div>
+                <div class="sensitivity"><label for="margin">互動試算：假設毛利率 <output id="marginVal"
+                            for="margin">86.25%</output></label><input id="margin" type="range" min="70" max="86.25"
+                        step="0.25" value="86.25">
+                    <div class="range-label"><span>70%</span><span>86.25%</span></div>
+                    <p>固定營收615億美元下，推算毛利：<strong id="grossProfit">530.44億美元</strong>；相對86.25%情境減少：<strong
+                            id="grossDelta">0.00億美元</strong></p>
+                </div>
+            </article>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card guidance">
+                <h3>FY2027 Q1 公司指引｜未公布</h3>
+                <div class="metric-grid">
+                    <div class="metric"><span>營收</span><strong>600–630億美元</strong><small>指引中值615億美元</small></div>
+                    <div class="metric"><span>調整後毛利率</span><strong>約86.25%</strong><small>公司指引</small></div>
+                    <div class="metric"><span>調整後 EPS</span><strong>$37.15–39.15</strong><small>美元／股</small></div>
+                </div>
+            </article>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>供需循環與財報驗證</h3>
+                <ul class="detail-list">
+                    <li><b>定價：</b>一般DRAM、NAND售價、位元出貨量及下一季／全年展望。</li>
+                    <li><b>供給：</b>HBM客戶認證、產品轉換、產能擴張與庫存；長期合約保障取決於定價、數量承諾及取消條款。</li>
+                    <li><b>需求傳導：</b>模型業者財務壓力可能透過雲端投資影響硬體，但其他雲端平台、企業及消費性電子需求可能抵銷部分衝擊。</li>
+                    <li><b>投資判斷：</b>採高峰、正常、低迷情境的獲利與現金流，考慮新增晶圓廠折舊及資本支出。</li>
+                    <li><b>警訊：</b>售價下滑、庫存增加、資本支出同步提高且毛利率低於指引；不可直接將87%視為永久常態。</li>
+                </ul>
+            </article>
+        </section>
+        <section id="accenture" class="report-section" aria-labelledby="accenture-heading">
+            <h2 id="accenture-heading" class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">
+                四、埃森哲｜企業AI的付費意願</h2>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>FY2026 全年已公布實績</h3>
+                <div class="metric-grid">
+                    <div class="metric"><span>全年營收</span><strong>742億美元</strong><small>美元年增6%；當地貨幣年增5%</small></div>
+                    <div class="metric"><span>全年新增訂單</span><strong>845億美元</strong><small>全公司訂單</small></div>
+                    <div class="metric"><span>調整後營業利益率</span><strong>15.8%</strong><small>全年實績</small></div>
+                    <div class="metric"><span>調整後 EPS</span><strong>$13.97</strong><small>美元／股</small></div>
+                    <div class="metric"><span>自由現金流</span><strong>116億美元</strong><small>約占營收15.6%</small></div>
+                    <div class="metric"><span>返還股東</span><strong>115億美元</strong><small>股利及回購等</small></div>
+                </div>
+                <p>以顧問人才、技術能力、產業知識及企業客戶關係為核心；相對不必自行承擔全部資料中心成本，仍須負擔人才、研發、交付與併購支出。</p>
+            </article>
+            <div class="layout-grid two">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                    <h3>FY2026 Q4 已公布實績</h3>
+                    <div class="metric-grid">
+                        <div class="metric"><span>季度營收</span><strong>186.8億美元</strong><small>當地貨幣年增7%</small></div>
+                        <div class="metric"><span>新增訂單</span><strong>221.7億美元</strong><small>訂單對營收約1.2倍</small></div>
+                    </div>
+                    <p>顧問與委外管理服務訂單屬全公司業務，並非全部來自AI。</p>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                    <h3>Q4 新增訂單組合</h3>
+                    <p class="muted">FY2026 Q4，億美元；全公司相關業務，非純AI訂單。</p>
+                    <div class="chart-shell" hidden><canvas id="acnBookings" role="img" aria-label="Q4 新增訂單組合"></canvas>
+                    </div>
+                    <div class="chart-fallback" id="acnBookings-fallback" aria-label="Q4 新增訂單組合 數據條">
+                        <div class="fallback-row"><span>顧問業務</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:68.2%;background:#0284c7"></div>
+                            </div><b>94億美元</b>
+                        </div>
+                        <div class="fallback-row"><span>委外管理服務</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:92.6%;background:#0f766e"></div>
+                            </div><b>127.7億美元</b>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>AI效率：新增需求與定價侵蝕並存</h3>
+                <div class="layout-grid two">
+                    <div class="mini"><b>新增付費需求</b>
+                        <p>資料治理、資安、系統整合、模型部署及流程再造。</p>
+                    </div>
+                    <div class="mini"><b>既有服務面臨議價</b>
+                        <p>程式開發、測試、文件及維運工時下降，客戶可能要求降低收費。</p>
+                    </div>
+                </div>
+                <div class="signal"><strong>100 → 70</strong>
+                    <div><b>顧問人數的假設案例</b>
+                        <p>工時計價可能使收入降低；成果計價或固定價格若控制成本，可能提升利潤。此為商業模式情境說明，非公司公布裁員或人力計畫。</p>
+                    </div>
+                </div>
+            </article>
+            <div class="layout-grid two">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card guidance">
+                    <h3>FY2027 Q1 公司指引｜未公布</h3>
+                    <div class="metric-grid">
+                        <div class="metric"><span>營收</span><strong>189.5–196億美元</strong><small>公司指引</small></div>
+                        <div class="metric"><span>營收年增</span><strong>2–6%</strong><small>當地貨幣</small></div>
+                    </div>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card guidance">
+                    <h3>FY2027 全年公司指引</h3>
+                    <div class="metric-grid">
+                        <div class="metric"><span>營收年增</span><strong>3–6%</strong><small>當地貨幣</small></div>
+                        <div class="metric"><span>營業利益率</span><strong>15.9–16.1%</strong><small>全年指引</small></div>
+                        <div class="metric"><span>GAAP EPS</span><strong>$14.39–14.81</strong><small>美元／股</small></div>
+                        <div class="metric"><span>自由現金流</span><strong>110–118億美元</strong><small>全年指引</small></div>
+                    </div>
+                </article>
+            </div>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>財報驗證與投資判斷</h3>
+                <ul class="detail-list">
+                    <li><b>訂單轉換：</b>區分多年期合約、短期試驗與正式生產環境導入，確認收入認列速度。</li>
+                    <li><b>內生成長：</b>排除併購和匯率影響，觀察AI是否帶來淨增量收益。</li>
+                    <li><b>利潤與現金：</b>追蹤定價模式、交付成本、營業利益率、自由現金流及每股獲利；回購須考量估值、員工股權報酬及實際股數。</li>
+                    <li><b>警訊：</b>訂單增加卻無法轉成收入，或收費下滑侵蝕利潤與現金流。</li>
+                </ul>
+            </article>
+        </section>
+        <section id="comparison" class="report-section" aria-labelledby="comparison-heading">
+            <h2 id="comparison-heading" class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">
+                五、跨公司比較｜三種投資風險</h2>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>商業模式與財報追蹤表</h3>
+                <p class="muted">各公司財季與現金流口徑不同；不宜直接以金額排名。電話會議為台灣時間。</p><label for="search">搜尋公司、股票代號或追蹤指標</label>
+                <div class="search-row"><input id="search" type="search" placeholder="例如：MU、ROIC、定價"><button
+                        id="clearSearch" type="button">清除</button></div>
+                <p id="resultCount" class="muted" aria-live="polite">共3筆</p>
+                <div class="table-scroll">
+                    <table id="compareTable">
+                        <thead>
+                            <tr>
+                                <th scope="col">公司</th>
+                                <th scope="col">產業定位</th>
+                                <th scope="col">最近季度營收</th>
+                                <th scope="col">現金流（不同口徑）</th>
+                                <th scope="col">核心風險</th>
+                                <th scope="col">驗證指標</th>
+                                <th scope="col">財報電話會議</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataRows">
+                            <tr>
+                                <td>ORCL Oracle</td>
+                                <td>算力基礎設施</td>
+                                <td>FY2027 Q1｜193億美元</td>
+                                <td>FY2027 Q1｜−50億美元自由現金流</td>
+                                <td>融資成本、RPO履約、客戶信用</td>
+                                <td>雲端成長、收款品質、資本支出、ROIC</td>
+                                <td>12/15 06:00</td>
+                            </tr>
+                            <tr>
+                                <td>MU 美光科技</td>
+                                <td>記憶體供應</td>
+                                <td>FY2026 Q4｜542.29億美元</td>
+                                <td>FY2026 Q4｜332億美元調整後自由現金流</td>
+                                <td>高毛利週期、供給擴張、售價</td>
+                                <td>HBM認證、DRAM/NAND價格、庫存</td>
+                                <td>12/18 05:30</td>
+                            </tr>
+                            <tr>
+                                <td>ACN 埃森哲</td>
+                                <td>企業AI應用</td>
+                                <td>FY2026 Q4｜186.8億美元</td>
+                                <td>FY2026全年｜116億美元自由現金流</td>
+                                <td>收費議價、工時縮減、訂單轉換</td>
+                                <td>內生成長、定價模式、利潤率、現金流</td>
+                                <td>12/17 21:00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>產業層級的經濟傳導（非已證實直接交易鏈）</h3>
+                <div class="chain">
+                    <span>第一階：AI客戶收入變化</span><i>→</i><span>第二階：雲端合約與資本支出調整</span><i>→</i><span>第三階：設備訂單、記憶體售價、估值及信用重定價</span>
+                </div>
+                <p>企業取得可量化AI回報，可能擴大模型與算力支出，進而支撐硬體需求；各階段受合約、庫存與建設週期影響，存在時間差，也可能在不同時間反轉。</p>
+            </article>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>交叉驗證方法｜非當日已觀察行情</h3>
+                <ul class="detail-list">
+                    <li>同步追蹤公債殖利率、Oracle公司債信用利差、記憶體合約價格與企業IT支出。</li>
+                    <li>若信用利差擴大、硬體價格仍上升，可能代表融資壓力先於實體供需變化。</li>
+                    <li>若信用條件、硬體需求、企業應用訂單同步改善，將支持AI投資持續性的論點。</li>
+                </ul>
+            </article>
+        </section>
+        <section id="scenarios" class="report-section" aria-labelledby="scenarios-heading">
+            <h2 id="scenarios-heading" class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">
+                六、未來12–24個月投資情境</h2>
+            <div class="layout-grid three">
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card positive">
+                    <h3>樂觀情境</h3>
+                    <p>企業大規模導入AI，取得可量化成本節省及收入增量；模型業者變現改善。</p>
+                    <ul class="detail-list">
+                        <li>Oracle：算力按期交付、收款順利。</li>
+                        <li>美光：高階記憶體供需優勢延續。</li>
+                        <li>埃森哲：效率改善轉為具利潤的長期服務。</li>
+                        <li>可能擴大正常化每股現金流。</li>
+                    </ul>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card guidance">
+                    <h3>基準情境</h3>
+                    <p>AI需求繼續成長，但應用收入增速與基建投資並不完全同步。</p>
+                    <ul class="detail-list">
+                        <li>Oracle：仍須投入大量資金。</li>
+                        <li>美光：毛利率可能逐步正常化。</li>
+                        <li>埃森哲：AI專案穩健替代或補充傳統服務。</li>
+                        <li>報酬取決於買入價格與資本配置紀律。</li>
+                    </ul>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card warning">
+                    <h3>悲觀情境</h3>
+                    <p>企業AI回報低於預期，部分模型商融資困難，雲端商延後建設或調整採購。</p>
+                    <ul class="detail-list">
+                        <li>Oracle：資金回收及建設需求面臨壓力。</li>
+                        <li>美光：供給增加遇需求降速，售價與毛利下降。</li>
+                        <li>埃森哲：預算縮減與議價壓力並存。</li>
+                        <li>高估值、高負債企業可能遭更明顯重定價。</li>
+                    </ul>
+                </article>
+            </div>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>估值方法與研究邊界</h3>
+                <ul class="detail-list">
+                    <li>Oracle：正常化企業自由現金流及淨負債估值。</li>
+                    <li>美光：跨週期EPS、現金流與資本支出。</li>
+                    <li>埃森哲：內生成長、自由現金流殖利率及每股收益持續性。</li>
+                </ul>
+                <p>情境並非機率預測，不代表三家公司必然同步表現。因未於統一截點核實完整盤前估值輸入，原報告不設定目標價、買賣點或配置比例。</p>
+            </article>
+        </section>
+        <section id="conclusion" class="report-section" aria-labelledby="conclusion-heading">
+            <h2 id="conclusion-heading" class="text-3xl font-bold text-stone-800 mb-6 border-b-2 border-sky-500 pb-2">
+                七、結論｜終端經濟效益決定價值</h2>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>真正的股東價值，不只是AI成長</h3>
+                <div class="layout-grid three">
+                    <div class="mini"><b>Oracle</b>
+                        <p>合約轉化為有合理資本報酬的現金流。</p>
+                    </div>
+                    <div class="mini"><b>美光科技</b>
+                        <p>證明超高獲利具備跨週期持續性。</p>
+                    </div>
+                    <div class="mini"><b>埃森哲</b>
+                        <p>證明企業AI創造新增付費需求，而非只減少工時。</p>
+                    </div>
+                </div>
+                <p>技術進步所創造的價值不會自動平均分配給所有AI公司。最終股東回報取決於定價權、投入資本、融資成本、競爭格局及每股現金流。</p>
+                <blockquote>不是所有成長都能創造價值，也不是所有創造價值的企業，都值得在任何價格買入。</blockquote>
+                <p>市場真正需要回答：誰願意為AI付費、誰承擔成本，以及誰能留下可持續的利潤。</p>
+            </article>
+            <article class="bg-white rounded-lg shadow-lg p-6 mb-6 card ">
+                <h3>Podcast節目摘要</h3>
+                <p>OpenAI企業產品營收進度據報落後內部目標42%，使AI產業的付費能力再度受到關注。Oracle今夜財報將檢驗龐大雲端合約能否轉化為現金流；美光上季調整後毛利率達87%，本週將面對高獲利能否延續的考驗；埃森哲則需要證明企業AI導入可以創造新增收入，而非侵蝕原有服務定價。本集從算力建設、記憶體與企業應用三個層次，探討AI投資如何真正轉化為每股股東價值。
+                </p>
+            </article>
+        </section>
+    </main>
+    <footer class="site-footer bg-stone-800 text-stone-300 mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 巴菲特AI價值投資-AI榮景與股東價值。僅供參考，不構成投資建議。</p>
+            <p class="text-xs mt-1">資料來源：基於網路中Oracle、美光科技、埃森哲及AI產業相關公開資料 (2026年12月14日)。</p>
+        </div>
+    </footer>
+    <script>
+        const productData = [["ORCL Oracle", "算力基礎設施", "FY2027 Q1｜193億美元", "FY2027 Q1｜−50億美元自由現金流", "融資成本、RPO履約、客戶信用", "雲端成長、收款品質、資本支出、ROIC", "12/15 06:00"], ["MU 美光科技", "記憶體供應", "FY2026 Q4｜542.29億美元", "FY2026 Q4｜332億美元調整後自由現金流", "高毛利週期、供給擴張、售價", "HBM認證、DRAM/NAND價格、庫存", "12/18 05:30"], ["ACN 埃森哲", "企業AI應用", "FY2026 Q4｜186.8億美元", "FY2026全年｜116億美元自由現金流", "收費議價、工時縮減、訂單轉換", "內生成長、定價模式、利潤率、現金流", "12/17 21:00"]];
+        const chartData = [{ "id": "orclGrowth", "labels": ["總營收", "雲端收入", "IaaS", "雲端應用"], "values": [30, 62, 121, 10], "unit": "%", "colors": ["#0284c7", "#0f766e", "#0284c7", "#94a3b8"] }, { "id": "orclCash", "labels": ["營業現金流", "資本支出（推算）", "自由現金流"], "values": [230, 280, -50], "unit": "億美元", "colors": ["#0f766e", "#94a3b8", "#b45350"] }, { "id": "muRevenue", "labels": ["FY2025 Q4", "FY2026 Q4"], "values": [113.15, 542.29], "unit": "億美元", "colors": ["#94a3b8", "#0284c7"] }, { "id": "muMargin", "labels": ["FY2025 Q4", "FY2026 Q4"], "values": [45.7, 87.0], "unit": "%", "colors": ["#94a3b8", "#0f766e"] }, { "id": "acnBookings", "labels": ["顧問業務", "委外管理服務"], "values": [94, 127.7], "unit": "億美元", "colors": ["#0284c7", "#0f766e"] }];
+        const menuButton = document.getElementById('menuButton'), mobileMenu = document.getElementById('mobileMenu');
+        function setMenu(open) { mobileMenu.hidden = !open; menuButton.setAttribute('aria-expanded', String(open)); menuButton.setAttribute('aria-label', open ? '關閉章節選單' : '開啟章節選單'); }
+        menuButton.addEventListener('click', () => setMenu(mobileMenu.hidden)); document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false) }); const navLinks = [...document.querySelectorAll('.nav-link')];
+        function activate(id) { navLinks.forEach(a => { const active = a.hash === '#' + id; a.classList.toggle('active-nav-link', active); a.classList.toggle('inactive-nav-link', !active); if (active) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); }); }
+        navLinks.forEach(a => a.addEventListener('click', () => { activate(a.hash.slice(1)); setMenu(false) }));
+        const sections = [...document.querySelectorAll('.report-section')];
+        function currentSection() { let selected = sections[0]; for (const s of sections) { if (s.getBoundingClientRect().top <= 150) selected = s; else break; } if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8) selected = sections.at(-1); activate(selected.id); }
+        if ('IntersectionObserver' in window) { const observer = new IntersectionObserver(currentSection, { rootMargin: '-15% 0px -55% 0px', threshold: 0 }); sections.forEach(s => observer.observe(s)); } window.addEventListener('scroll', currentSection, { passive: true }); window.addEventListener('resize', () => { if (innerWidth > 1000) setMenu(false); currentSection() }); currentSection();
+        const search = document.getElementById('search'); function filterTable() { const query = search.value.trim().toLocaleLowerCase(); const filtered = productData.filter(r => r.join(' ').toLocaleLowerCase().includes(query)); const tbody = document.getElementById('dataRows'); tbody.replaceChildren(); for (const r of filtered) { const tr = document.createElement('tr'); for (const v of r) { const td = document.createElement('td'); td.textContent = v; tr.append(td) } tbody.append(tr) } if (!filtered.length) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 7; td.textContent = '沒有符合的資料'; tr.append(td); tbody.append(tr) } document.getElementById('resultCount').textContent = '共' + filtered.length + '筆'; } search.addEventListener('input', filterTable); document.getElementById('clearSearch').addEventListener('click', () => { search.value = ''; filterTable(); search.focus() });
+        const margin = document.getElementById('margin'); function updateMargin() { const m = Number(margin.value), base = 615 * .8625, profit = 615 * m / 100; document.getElementById('marginVal').textContent = m.toFixed(2) + '%'; document.getElementById('grossProfit').textContent = profit.toFixed(2) + '億美元'; document.getElementById('grossDelta').textContent = (base - profit).toFixed(2) + '億美元' } margin.addEventListener('input', updateMargin); updateMargin();
+        function initCharts() { if (typeof Chart === 'undefined') return; Chart.defaults.font.family = 'system-ui, Noto Sans TC, sans-serif'; for (const d of chartData) { const canvas = document.getElementById(d.id), shell = canvas.parentElement, fallback = document.getElementById(d.id + '-fallback'); try { shell.hidden = false; new Chart(canvas, { type: 'bar', data: { labels: d.labels, datasets: [{ data: d.values, backgroundColor: d.colors, borderRadius: 5, maxBarThickness: 58 }] }, options: { responsive: true, maintainAspectRatio: false, animation: false, indexAxis: 'x', plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.parsed.y.toLocaleString('zh-TW', { maximumFractionDigits: 2 }) + d.unit } } }, scales: { y: { beginAtZero: true, ticks: { callback: v => v.toLocaleString('zh-TW') + (d.unit === '%' ? '%' : '') }, title: { display: d.unit !== '%', text: d.unit }, grid: { color: '#e2e8f0' } }, x: { grid: { display: false }, ticks: { autoSkip: false, maxRotation: 25 } } } } }); fallback.hidden = true; } catch (e) { shell.hidden = true; fallback.hidden = false; console.warn('Chart fallback:', d.id, e) } } } window.addEventListener('load', initCharts);
+    </script>
+</body>
+
+</html>
