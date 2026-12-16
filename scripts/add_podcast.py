@@ -55,7 +55,7 @@ import shutil
 import sys
 
 TYPE_FOLDERS = {"daily": "daily_report", "weekly": "weekly_report"}
-DATE_IN_NAME = re.compile(r"\d{4}-\d{2}-\d{2}|(?<!\d)\d{8}(?!\d)")
+DATE_IN_NAME = re.compile(r"(?<!\d)\d{4}[-_]\d{2}[-_]\d{2}(?!\d)|(?<!\d)\d{8}(?!\d)")
 
 
 def fail(msg, code=2):
