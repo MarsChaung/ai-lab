@@ -12,6 +12,8 @@ What it does:
      The original ChatGPT filename is kept. If the filename contains no date
      (YYYYMMDD or YYYY-MM-DD), it is prefixed with YYYYMMDD_ taken from --date,
      e.g. ai_profit_test.html + --date 2026-12-15 -> 20261215_ai_profit_test.html.
+     The copied file gets the GitHub Pages -> Cloudflare Pages redirect block in <head>
+     (scripts/inject_redirect.py, idempotent).
   2. Appends one card entry to podcasts.json (repo root), which index.html
      loads with fetch('./podcasts.json') to render the cards.
 
@@ -53,6 +55,9 @@ import os
 import re
 import shutil
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from inject_redirect import inject as inject_redirect, inject_file  # noqa: E402
 
 TYPE_FOLDERS = {"daily": "daily_report", "weekly": "weekly_report"}
 DATE_IN_NAME = re.compile(r"(?<!\d)\d{4}[-_]\d{2}[-_]\d{2}(?!\d)|(?<!\d)\d{8}(?!\d)")
@@ -133,6 +138,11 @@ def main():
         if not same:
             with open(a.html, "rb") as f1, open(dest, "rb") as f2:
                 same = f1.read() == f2.read()
+        if not same and os.path.abspath(a.html) != os.path.abspath(dest):
+            # dest may already carry the GitHub->Cloudflare redirect block; compare against the
+            # source with that block injected
+            with open(a.html, encoding="utf-8") as f1, open(dest, encoding="utf-8") as f2:
+                same = inject_redirect(f1.read(), os.path.relpath(dest, repo)) == f2.read()
         if same:
             copy_needed = False
         else:
@@ -164,6 +174,7 @@ def main():
         if not os.path.isdir(dest_dir):
             print(f"[dry-run] would create {dest_dir} (with .gitkeep)")
         print("[dry-run] would " + (f"copy {a.html} -> {dest}" if copy_needed else f"reuse existing {dest}"))
+        print("[dry-run] would ensure GitHub->Cloudflare redirect block in " + dest)
         print("[dry-run] would append to podcasts.json:")
         print(json.dumps(entry, ensure_ascii=False, indent=2))
         return
@@ -173,6 +184,9 @@ def main():
         open(os.path.join(dest_dir, ".gitkeep"), "a").close()
     if copy_needed:
         shutil.copy2(a.html, dest)
+    # add the GitHub Pages -> Cloudflare Pages redirect (idempotent)
+    if inject_file(dest, os.path.relpath(dest, repo)):
+        print(f"OK: added GitHub->Cloudflare redirect to {dest}")
     data.append(entry)
     tmp = json_path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
