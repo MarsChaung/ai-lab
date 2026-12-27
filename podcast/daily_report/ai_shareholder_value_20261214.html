@@ -1287,6 +1287,9 @@
         const margin = document.getElementById('margin'); function updateMargin() { const m = Number(margin.value), base = 615 * .8625, profit = 615 * m / 100; document.getElementById('marginVal').textContent = m.toFixed(2) + '%'; document.getElementById('grossProfit').textContent = profit.toFixed(2) + '億美元'; document.getElementById('grossDelta').textContent = (base - profit).toFixed(2) + '億美元' } margin.addEventListener('input', updateMargin); updateMargin();
         function initCharts() { if (typeof Chart === 'undefined') return; Chart.defaults.font.family = 'system-ui, Noto Sans TC, sans-serif'; for (const d of chartData) { const canvas = document.getElementById(d.id), shell = canvas.parentElement, fallback = document.getElementById(d.id + '-fallback'); try { shell.hidden = false; new Chart(canvas, { type: 'bar', data: { labels: d.labels, datasets: [{ data: d.values, backgroundColor: d.colors, borderRadius: 5, maxBarThickness: 58 }] }, options: { responsive: true, maintainAspectRatio: false, animation: false, indexAxis: 'x', plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.parsed.y.toLocaleString('zh-TW', { maximumFractionDigits: 2 }) + d.unit } } }, scales: { y: { beginAtZero: true, ticks: { callback: v => v.toLocaleString('zh-TW') + (d.unit === '%' ? '%' : '') }, title: { display: d.unit !== '%', text: d.unit }, grid: { color: '#e2e8f0' } }, x: { grid: { display: false }, ticks: { autoSkip: false, maxRotation: 25 } } } } }); fallback.hidden = true; } catch (e) { shell.hidden = true; fallback.hidden = false; console.warn('Chart fallback:', d.id, e) } } } window.addEventListener('load', initCharts);
     </script>
+<!-- ailab-report-nav -->
+<script src="/assets/report-nav.js" defer></script>
+<!-- /ailab-report-nav -->
 </body>
 
 </html>

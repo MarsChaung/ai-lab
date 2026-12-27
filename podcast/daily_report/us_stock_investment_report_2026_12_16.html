@@ -22,4 +22,8 @@ if('IntersectionObserver'in window){const observer=new IntersectionObserver(sync
 const search=document.getElementById('search'),period=document.getElementById('period'),tbody=document.getElementById('trackingRows');function renderRows(){const q=search.value.trim().toLowerCase();const rows=productData.filter(r=>(!period.value||r[1]===period.value)&&r.join(' ').toLowerCase().includes(q));tbody.replaceChildren();for(const r of rows){const tr=document.createElement('tr');for(const v of r){const td=document.createElement('td');td.textContent=v;tr.append(td)}tbody.append(tr)}if(!rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.textContent='沒有符合條件的資料';tr.append(td);tbody.append(tr)}document.getElementById('rowCount').textContent=`顯示 ${rows.length} / ${productData.length} 項`}
 search.addEventListener('input',renderRows);period.addEventListener('change',renderRows);renderRows();
 if(typeof Chart!=='undefined'){Chart.defaults.font.family='system-ui, sans-serif';for(const config of chartData){const canvas=document.getElementById(config.id),shell=canvas.parentElement;try{shell.hidden=false;new Chart(canvas,{type:'bar',data:{labels:config.labels,datasets:config.datasets},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:config.datasets.length>1,labels:{boxWidth:12}},tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}：${ctx.parsed.y}${config.suffix}`}}},scales:{y:{beginAtZero:true,ticks:{callback:v=>v+config.suffix}},x:{ticks:{maxRotation:0,autoSkip:false,font:{size:11}}}}}})}catch(e){shell.hidden=true;console.warn('Chart unavailable',config.id,e)}}}
-</script></body></html>
+</script>
+<!-- ailab-report-nav -->
+<script src="/assets/report-nav.js" defer></script>
+<!-- /ailab-report-nav -->
+</body></html>

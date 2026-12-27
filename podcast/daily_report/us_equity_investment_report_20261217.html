@@ -27,4 +27,8 @@ input.addEventListener('input',renderTable);renderTable();
 function makeChart(id,labels,values,unit){if(!window.Chart)return;const canvas=document.getElementById(id),fallback=document.getElementById(id+'Fallback');try{canvas.style.display='block';new Chart(canvas,{type:'bar',data:{labels,datasets:[{data:values,backgroundColor:values.map(v=>v<0?'#b45309':'#0284c7'),borderRadius:5,maxBarThickness:24}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.raw}${unit}`}}},scales:{x:{beginAtZero:true,ticks:{callback:v=>`${v}${unit}`},grid:{color:'#e2e8f0'}},y:{ticks:{autoSkip:false,font:{size:11}},grid:{display:false}}}}});fallback.hidden=true;}catch(err){canvas.style.display='none';fallback.hidden=false;console.warn(err)}}
 function initCharts(){makeChart('fdsGrowth',['營收','有機營收','有機ASV','調整後淨利','營業現金流','調整後EPS','GAAP稀釋EPS','自由現金流'],[5.9,6.1,7,9.8,11.6,16.4,17.2,23.1],'%');makeChart('fdsVal',['15倍','18倍','22倍'],[292,350,428],'美元');makeChart('kmxGrowth',['營收','零售中古車銷量','同店中古車銷量','調整後EPS','銷售及管理費用','CAF獲利'],[15.3,14.4,13.5,46.2,1,-17.7],'%')}
 if(document.readyState==='complete')initCharts();else window.addEventListener('load',initCharts,{once:true});
-</script></body></html>
+</script>
+<!-- ailab-report-nav -->
+<script src="/assets/report-nav.js" defer></script>
+<!-- /ailab-report-nav -->
+</body></html>

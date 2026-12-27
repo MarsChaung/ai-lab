@@ -1680,6 +1680,9 @@
             if (typeof window.Chart === 'function') for (const cfg of chartData) { const canvas = document.getElementById(cfg.id), fallback = document.querySelector('#' + cfg.id + 'Shell .chart-fallback'); try { canvas.hidden = false; fallback.hidden = true; const chart = new Chart(canvas, { type: 'bar', data: { labels: cfg.labels, datasets: [{ data: cfg.values, backgroundColor: cfg.colors, borderRadius: 4, maxBarThickness: 28 }] }, options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: false, layout: { padding: { right: 10 } }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => cfg.display[ctx.dataIndex] + (cfg.unit === '%' ? '' : ' ' + cfg.unit) } } }, scales: { x: { beginAtZero: true, grid: { color: '#e3eaf0' }, ticks: { color: '#526577', callback: v => v + (cfg.unit === '%' ? '%' : '') }, title: { display: true, text: cfg.unit, color: '#526577' } }, y: { grid: { display: false }, ticks: { color: '#334155', font: { size: 11 } } } } } }); canvas.dataset.chartReady = 'true'; } catch (err) { canvas.hidden = true; fallback.hidden = false; console.warn('Chart unavailable:', cfg.id, err); } }
         });
     </script>
+<!-- ailab-report-nav -->
+<script src="/assets/report-nav.js" defer></script>
+<!-- /ailab-report-nav -->
 </body>
 
 </html>

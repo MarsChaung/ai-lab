@@ -19,4 +19,8 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(cur
 const search=document.getElementById('search'),tbody=document.getElementById('table-body');function renderTable(){const q=search.value.trim().toLowerCase();const matches=productData.filter(row=>row.join(' ').toLowerCase().includes(q));tbody.replaceChildren();for(const row of matches){const tr=document.createElement('tr');for(const cell of row){const td=document.createElement('td');td.textContent=cell;tr.append(td);}tbody.append(tr);}if(!matches.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='沒有符合搜尋條件的資料';tr.append(td);tbody.append(tr);}document.getElementById('result-count').textContent=`共 ${matches.length} 筆（全部 ${productData.length} 筆）`;}
 search.addEventListener('input',renderTable);renderTable();
 window.addEventListener('DOMContentLoaded',()=>{if(typeof Chart==='undefined')return;for(const [id,d] of Object.entries(chartData)){try{new Chart(document.getElementById(id),{type:'bar',data:{labels:d.labels,datasets:[{data:d.values,backgroundColor:d.colors,borderRadius:5,maxBarThickness:62}]},options:{responsive:true,maintainAspectRatio:false,animation:false,indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.raw}${d.unit}`}}},scales:{x:{beginAtZero:true,ticks:{callback:v=>`${v}${d.unit}`}},y:{ticks:{color:'#334155',font:{size:12}},grid:{display:false}}}}});document.getElementById(id+'-fallback').hidden=true;}catch(e){console.warn('Chart unavailable',id,e);}}});
-</script></body></html>
+</script>
+<!-- ailab-report-nav -->
+<script src="/assets/report-nav.js" defer></script>
+<!-- /ailab-report-nav -->
+</body></html>

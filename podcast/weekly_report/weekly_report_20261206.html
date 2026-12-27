@@ -1168,6 +1168,9 @@
         const chartLabels = ['S&P 500', '那斯達克綜合', '道瓊工業', '羅素 2000']; function makeChart(id, labels, values, unit, decimals) { if (typeof Chart === 'undefined') return; const canvas = document.getElementById(id), shell = document.getElementById(id + 'Shell'); try { shell.classList.add('ready'); new Chart(canvas, { type: 'bar', data: { labels, datasets: [{ data: values, backgroundColor: values.map(v => v < 0 ? '#dc6262' : '#0783b8'), borderRadius: 5, maxBarThickness: 62 }] }, options: { responsive: true, maintainAspectRatio: false, animation: false, layout: { padding: { top: 5 } }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => `${ctx.raw.toLocaleString('zh-TW', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}${unit}` } } }, scales: { x: { grid: { display: false }, ticks: { color: '#44403c', autoSkip: false, maxRotation: 20, font: { size: 11 } } }, y: { beginAtZero: true, ticks: { color: '#57534e', callback: v => Number(v).toLocaleString('zh-TW') + unit }, grid: { color: '#e7e5e4' } } } } }) } catch (error) { shell.classList.remove('ready'); console.warn('Chart unavailable:', id, error) } }
         makeChart('weeklyChart', chartLabels, [-0.01, 0.24, -0.03, 0.82], '%', 2); makeChart('ytdChart', chartLabels, [6.6, 4.1, 5.6, 11.7], '%', 1); makeChart('jobsChart', ['實際', '市場預期'], [-6000, 90000], ' 人', 0);
     </script>
+<!-- ailab-report-nav -->
+<script src="/assets/report-nav.js" defer></script>
+<!-- /ailab-report-nav -->
 </body>
 
 </html>

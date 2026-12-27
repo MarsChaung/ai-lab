@@ -1229,6 +1229,9 @@
         search.addEventListener('input', renderTable); company.addEventListener('change', renderTable); renderTable();
         window.addEventListener('DOMContentLoaded', () => { if (typeof Chart === 'undefined') return; Chart.defaults.font.family = 'system-ui, "Noto Sans TC", "Microsoft JhengHei", sans-serif'; Chart.defaults.color = '#44403c'; for (const [id, d] of Object.entries(chartData)) { const shell = document.getElementById('shell-' + id); try { shell.hidden = false; new Chart(document.getElementById(id), { type: 'bar', data: { labels: d.labels, datasets: d.datasets }, options: { responsive: true, maintainAspectRatio: false, indexAxis: d.horizontal ? 'y' : 'x', animation: false, plugins: { legend: { display: d.datasets.length > 1, position: 'bottom', labels: { boxWidth: 12 } }, tooltip: { callbacks: { label: c => c.dataset.label + '：' + c.raw + d.unit } } }, scales: { [d.horizontal ? 'x' : 'y']: { beginAtZero: true, ticks: { callback: v => v + (d.unit === '%' ? '%' : '') }, grid: { color: '#e7e5e4' } }, [d.horizontal ? 'y' : 'x']: { grid: { display: false } } } } }); shell.nextElementSibling.open = false; } catch (e) { shell.hidden = true; console.warn('Chart unavailable:', id, e); } } });
     </script>
+<!-- ailab-report-nav -->
+<script src="/assets/report-nav.js" defer></script>
+<!-- /ailab-report-nav -->
 </body>
 
 </html>

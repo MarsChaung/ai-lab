@@ -1219,6 +1219,9 @@
         function initCharts() { if (typeof Chart === 'undefined') return; Chart.defaults.font.family = 'system-ui, "Noto Sans TC", "Microsoft JhengHei", sans-serif'; Chart.defaults.color = '#475569'; for (const cfg of configs) { const canvas = document.getElementById(cfg.id), fallback = canvas.parentElement.querySelector('.fallback'); try { canvas.hidden = false; fallback.hidden = true; new Chart(canvas, { type: 'bar', data: { labels: cfg.labels, datasets: cfg.datasets.map(d => ({ ...d, borderRadius: 4, maxBarThickness: 34 })) }, plugins: [barLabels], options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: false, layout: { padding: { right: 10 } }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => `${c.dataset.label ? c.dataset.label + '：' : ''}${c.raw}${cfg.unit}` } } }, scales: { x: { beginAtZero: true, max: cfg.max, ticks: { stepSize: cfg.step, callback: v => String(v) + (cfg.unit === '%' ? '%' : '') }, grid: { color: '#e2e8f0' } }, y: { ticks: { font: { size: 12 } }, grid: { display: false } } } } }); } catch (e) { canvas.hidden = true; fallback.hidden = false; console.warn('Chart fallback:', cfg.id, e); } } }
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initCharts); else initCharts();
     </script>
+<!-- ailab-report-nav -->
+<script src="/assets/report-nav.js" defer></script>
+<!-- /ailab-report-nav -->
 </body>
 
 </html>

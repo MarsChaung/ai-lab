@@ -14,6 +14,9 @@ What it does:
      e.g. ai_profit_test.html + --date 2026-12-15 -> 20261215_ai_profit_test.html.
      The copied file gets the GitHub Pages -> Cloudflare Pages redirect block in <head>
      (scripts/inject_redirect.py, idempotent).
+     It also gets the shared bottom navigation block (上一集 / 下一集 / 同主題報告 /
+     回到所有報告, rendered by assets/report-nav.js from podcasts.json;
+     scripts/inject_report_nav.py, idempotent).
   2. Appends one card entry to podcasts.json (repo root), which index.html
      loads with fetch('./podcasts.json') to render the cards.
 
@@ -58,6 +61,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from inject_redirect import inject as inject_redirect, inject_file  # noqa: E402
+from inject_report_nav import inject as inject_nav, inject_file as inject_nav_file  # noqa: E402
 
 TYPE_FOLDERS = {"daily": "daily_report", "weekly": "weekly_report"}
 DATE_IN_NAME = re.compile(r"(?<!\d)\d{4}[-_]\d{2}[-_]\d{2}(?!\d)|(?<!\d)\d{8}(?!\d)")
@@ -142,7 +146,7 @@ def main():
             # dest may already carry the GitHub->Cloudflare redirect block; compare against the
             # source with that block injected
             with open(a.html, encoding="utf-8") as f1, open(dest, encoding="utf-8") as f2:
-                same = inject_redirect(f1.read(), os.path.relpath(dest, repo)) == f2.read()
+                same = inject_nav(inject_redirect(f1.read(), os.path.relpath(dest, repo))) == f2.read()
         if same:
             copy_needed = False
         else:
@@ -175,6 +179,7 @@ def main():
             print(f"[dry-run] would create {dest_dir} (with .gitkeep)")
         print("[dry-run] would " + (f"copy {a.html} -> {dest}" if copy_needed else f"reuse existing {dest}"))
         print("[dry-run] would ensure GitHub->Cloudflare redirect block in " + dest)
+        print("[dry-run] would ensure bottom report navigation block in " + dest)
         print("[dry-run] would append to podcasts.json:")
         print(json.dumps(entry, ensure_ascii=False, indent=2))
         return
@@ -187,6 +192,9 @@ def main():
     # add the GitHub Pages -> Cloudflare Pages redirect (idempotent)
     if inject_file(dest, os.path.relpath(dest, repo)):
         print(f"OK: added GitHub->Cloudflare redirect to {dest}")
+    # add the shared bottom report navigation (上一集 / 下一集 / 同主題報告), idempotent
+    if inject_nav_file(dest):
+        print(f"OK: added report navigation to {dest}")
     data.append(entry)
     tmp = json_path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:

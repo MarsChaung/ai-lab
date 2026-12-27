@@ -31,4 +31,8 @@ const min=Math.min(0,...data),max=Math.max(0,...data),range=max-min||1,y=v=>25+(
 function add(tag,attrs,txt){const el=document.createElementNS(svgNS,tag);for(const [k,v]of Object.entries(attrs))el.setAttribute(k,v);if(txt!==undefined)el.textContent=txt;svg.append(el)}
 add('line',{x1:12,x2:428,y1:base,y2:base,stroke:'#94a3b8','stroke-width':1});data.forEach((v,i)=>{const x=20+step*(i+.5),top=Math.min(base,y(v)),h=Math.max(1,Math.abs(y(v)-base));add('rect',{x:x-28,y:top,width:56,height:h,fill:colors[i],rx:3});add('text',{x,y:v>=0?top-7:top+h+15,'text-anchor':'middle','font-size':12,fill:'#334155'},String(v)+(unit==='%'?'%':''));add('text',{x,y:211,'text-anchor':'middle','font-size':12,fill:'#334155'},labels[i])});canvas.replaceWith(svg)}
 for(const [id,labels,data,colors,unit] of chartConfigs){const canvas=document.getElementById(id);if(typeof Chart==='undefined'){fallbackChart(canvas,labels,data,colors,unit);continue}try{new Chart(canvas,{type:'bar',data:{labels,datasets:[{data,backgroundColor:colors,borderRadius:5,maxBarThickness:64}]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.raw}${unit}`}}},scales:{y:{beginAtZero:true,ticks:{callback:v=>`${v}${unit==='%'?'%':''}`},grid:{color:'#e2e8f0'}},x:{grid:{display:false},ticks:{autoSkip:false,maxRotation:0}}}}})}catch(e){fallbackChart(canvas,labels,data,colors,unit);console.warn('Chart unavailable',id,e)}}
-</script></body></html>
+</script>
+<!-- ailab-report-nav -->
+<script src="/assets/report-nav.js" defer></script>
+<!-- /ailab-report-nav -->
+</body></html>
